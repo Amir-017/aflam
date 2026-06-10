@@ -43,7 +43,7 @@ import ShowMoreText from "react-show-more-text";
 import { FaStar } from "react-icons/fa";
 import fakeImg from "../../Photos/avatar-black-and-white-clipart-7.jpg";
 import { Breadcrumbs } from "@material-tailwind/react";
-
+///////////////////////////////////////////////////////
 const data = [
   {
     label: "Videos",
@@ -61,7 +61,10 @@ const data = [
 
 const DetailsSeries = () => {
   const { idSeries, nameSeries } = useParams();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
 
+///////////// useSelector /////////////////
   const {
     seriesDetails,
     seriesHomeLoading,
@@ -89,8 +92,7 @@ const DetailsSeries = () => {
     checkRecommendSeries,
   } = useSelector((state) => state.series);
 
-  const dispatch = useDispatch();
-
+  ////////////////// useEffect /////////////////
   useEffect(() => {
     dispatch(getSeriesDetails(idSeries));
     dispatch(getCastCrewSeries(idSeries));
@@ -99,8 +101,8 @@ const DetailsSeries = () => {
     dispatch(getBackDropsSeries(idSeries));
     dispatch(getRecommendSeris(idSeries));
   }, [checkRecommendSeries ? checkRecommendSeries : checkRecommendSeries]);
-  const navigate = useNavigate();
-
+ 
+////////////////////////// functions //////////////////////////
   const backAstep = () => {
     navigate(-1);
   };
@@ -120,7 +122,7 @@ const DetailsSeries = () => {
   const [open, setOpen] = React.useState(false);
 
   const handleOpen = () => setOpen(!open);
-  // console.log(seriesDetails);
+
 
   return (
     <div className="">
@@ -154,263 +156,201 @@ const DetailsSeries = () => {
               </svg>
             </div>
           ) : (
+            /////////////////////// page one  ///////////////////////
             <div className="">
-              <div
-                className={`w-full     bg-no-repeat bg-center bg-cover mb-10  `}
-                style={{
-                  backgroundImage: `url('https://image.tmdb.org/t/p/w600_and_h900_bestv2${seriesDetails.backdrop_path}')`,
-                }}
-              >
-                <div className="w-full  ">
-                  {/* <div className="w-full opacity-50"></div> */}
-                  <div className="w-full pt-5 text-center font-bold grid gap-y-5">
-                    <h1 className="text-[#0DCAF0]  text-3xl ">
-                      Series Details
-                    </h1>
-                    <h1 className="text-light-green-100 text-3xl">
-                      {seriesDetails.name}
-                    </h1>
-                    <div className="w-full flex flex-col md:flex-row  justify-center  text-2xl">
-                      <h1 className="text-light-green-100 text-xl font-bold">
-                        {seriesDetails.first_air_date}
-                        <span className="me-2 ms-1">
+              <div className="w-full text-white">
+
+                {/* HERO BACKDROP */}
+                <div
+                  className="w-full bg-cover bg-center relative"
+                  style={{
+                    backgroundImage: `url('https://image.tmdb.org/t/p/w1280${seriesDetails.backdrop_path}')`,
+                  }}
+                >
+
+                  {/* DARK OVERLAY */}
+                  <div className="absolute inset-0 bg-black/70"></div>
+
+                  {/* CONTENT */}
+                  <div className="relative container mx-auto px-6 py-10">
+
+                    {/* TITLE SECTION */}
+                    <div className="text-center space-y-3">
+
+                      <h1 className="text-[#0DCAF0] text-3xl font-bold">
+                        Series Details
+                      </h1>
+
+                      <h2 className="text-3xl font-bold">
+                        {seriesDetails.name}
+                      </h2>
+
+                      {/* META */}
+                      <div className="flex flex-wrap justify-center gap-3 text-sm md:text-base text-gray-300">
+
+                        <span>
+                          {seriesDetails.first_air_date}
+                        </span>
+
+                        <span>
                           ({seriesDetails.original_language})
                         </span>
-                      </h1>
-                      {genres &&
-                        genres.map((gener, i) => (
-                          <h1
-                            className="text-light-green-100 text-xl font-bold "
-                            key={i}
-                          >
-                            {gener.name},
-                          </h1>
-                        ))}
-                      {seriesDetails.episode_run_time?.map((time, i) => (
-                        <h1
-                          className="ms-2 text-light-green-100 text-xl font-semibold pt-[.10rem]"
-                          key={i}
-                        >
-                          {isNaN(time) ? "" : time == "" ? 0 : time} min
-                        </h1>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="w-full container mx-auto flex flex-col  lg:flex-row  mt-10 ">
-                    <div className="w-full lg:w-[30%] flex justify-center items-center">
-                      <div className=" mb-5 w-[60%] h-[60%]  md:w-[70%] md:h-[70%] lg:w-full lg:h-screen flex justify-center rounded-2xl   ">
-                        <img
-                          src={`https://image.tmdb.org/t/p/w600_and_h900_bestv2${seriesDetails.poster_path}`}
-                          className="w-[80%] h-[80%] md:w-[80%] md:h-[50%]  lg:w-full lg:h-screen   rounded-2xl"
-                        />
-                      </div>
-                    </div>
 
-                    <div className="w-full lg:w-[70%] flex flex-col ms-0 lg:ms-10  justify-center md:justify-evenly items-center lg:justify-between ">
-                      <div className="mb-10">
-                        <h1 className="text-3xl text-[#0DCAF0] font-bold ">
-                          OverView :{" "}
-                          <span className="font-medium text-xl text-light-green-100 w-full">
-                            {seriesDetails.overview}
+                        {genres?.map((g) => (
+                          <span key={g.id}>
+                            {g.name}
                           </span>
-                        </h1>
-                      </div>
-                      <div className=" ">
-                        <h1 className="text-3xl text-[#0DCAF0] font-bold">
-                          Casting :
-                        </h1>
-                      </div>
-                      <div className="flex py-10  justify-between items-center w-full">
-                        <div className=" text-xl text-light-green-100 text-center">
-                          {cast &&
-                            cast.map((member, i) => (
-                              <div
-                                className=" relative flex w-full justify-between"
-                                key={i}
-                              >
-                                <div className="flex flex-col ">
-                                  {i == 0 && (
-                                    <div className="flex justify-between  absolute">
-                                      <div className="flex flex-col ">
-                                        {member.name}{" "}
-                                        <h1 className="text-yellow-800">
-                                          Acting
-                                        </h1>
-                                      </div>
-                                    </div>
-                                  )}
-                                </div>
+                        ))}
 
-                                <div className="flex flex-col mb-5">
-                                  {i == 2 && (
-                                    <div>
-                                      {member.name}{" "}
-                                      <h1 className="text-yellow-800">
-                                        Acting
-                                      </h1>
-                                    </div>
-                                  )}
-                                </div>
-                              </div>
-                            ))}
-                        </div>
-                      </div>
-                      {/*  */}
-                      <div className="flex py-10  justify-between items-center w-full">
-                        <div className=" text-xl text-light-green-100 text-center">
-                          {crew &&
-                            crew.map((member, i) => (
-                              <div
-                                className=" relative flex  w-full justify-between"
-                                key={i}
-                              >
-                                <div className="flex flex-col ">
-                                  {i == 1 && (
-                                    <div className="flex justify-between  absolute">
-                                      <div className="flex flex-col ">
-                                        {member.name}{" "}
-                                        <h1 className="text-yellow-800">
-                                          Production
-                                        </h1>
-                                      </div>
-                                    </div>
-                                  )}
-                                </div>
+                        {seriesDetails.episode_run_time?.[0] && (
+                          <span>
+                            {seriesDetails.episode_run_time[0]} min
+                          </span>
+                        )}
 
-                                <div className="flex flex-col ">
-                                  {i == 2 && (
-                                    <div>
-                                      {member.name}{" "}
-                                      <h1 className="text-yellow-800">
-                                        Direction
-                                      </h1>
-                                    </div>
-                                  )}
-                                </div>
-                              </div>
-                            ))}
-                          <h1 className="text-yellow-800">Production</h1>
-                        </div>
-                        <h1 className="text-white">||</h1>
-                        <div className=" text-xl text-light-green-100 text-center">
-                          {crew &&
-                            crew.map((member, i) => (
-                              <div
-                                className=" relative flex  w-full justify-between"
-                                key={i}
-                              >
-                                <div className="flex flex-col ">
-                                  {i == 1 && (
-                                    <div className="flex justify-between  absolute">
-                                      <div className="flex flex-col ">
-                                        {member.name}{" "}
-                                        <h1 className="text-yellow-800">
-                                          Production
-                                        </h1>
-                                      </div>
-                                    </div>
-                                  )}
-                                </div>
+                      </div>
 
-                                <div className="flex flex-col ">
-                                  {i == 2 && (
-                                    <div>
-                                      {member.name}{" "}
-                                      <h1 className="text-yellow-800">
-                                        Direction
-                                      </h1>
-                                    </div>
-                                  )}
-                                </div>
-                              </div>
-                            ))}
-                        </div>
-                      </div>
-                      <div className="flex  justify-evenly items-center text-white text-2xl w-full lg:justify-between  ">
-                        <div className="flex flex-col">
-                          <h1 className="flex justify-center items-center text-3xl">
-                            <BiAddToQueue />
-                          </h1>
-                          <h1>Add To Watch List</h1>
-                        </div>
-                        <h1 className="text-white ">||</h1>
-                        <div className="flex flex-col">
-                          <h1 className="flex justify-center items-center text-yellow-600 text-3xl">
-                            <IoStarOutline />
-                          </h1>
-                          <h1>Rate Series</h1>
-                        </div>
-                        <h1 className="text-white">||</h1>
-                        <div className="flex flex-col ">
-                          <Button
-                            onClick={handleOpen}
-                            variant="text"
-                            className="text-white text-xl font-medium"
-                          >
-                            <h1 className="flex justify-center items-center text-[red] text-3xl ">
-                              <FaVideo />
-                            </h1>
-                            play trailer
-                          </Button>
-                          <Dialog
-                            open={open}
-                            handler={handleOpen}
-                            className="w-[50%]  md:w-[70%]  lg:w-full h-1/2 "
-                          >
-                            <DialogBody className="bg-gray-900 ">
-                              {videoSeries &&
-                                videoSeries.map(
-                                  (movie, i) =>
-                                    i == 2 && (
-                                      <div className="" key={i}>
-                                        <iframe
-                                          className="rounded-2xl"
-                                          width="560"
-                                          height="315"
-                                          src={`https://www.youtube.com/embed/${movie.key}?si=zzkbzZD-WPe1M4_g`}
-                                          title="YouTube video player"
-                                          frameBorder="0"
-                                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                          referrerPolicy="strict-origin-when-cross-origin"
-                                          allowFullScreen
-                                        ></iframe>
-                                      </div>
-                                    )
-                                )}
-                            </DialogBody>
-                            <DialogFooter className="bg-gray-900">
-                              <Button
-                                variant="text"
-                                color="red"
-                                onClick={handleOpen}
-                                className="mr-1"
-                              >
-                                <span>Cancel</span>
-                              </Button>
-                            </DialogFooter>
-                          </Dialog>
-                        </div>
-                      </div>
-                      {/* button */}
-                      <div className="flex justify-center my-10">
-                        <Button
-                          onClick={backAstep}
-                          variant="outlined"
-                          className=" border-[#0DCAF0]  text-[#0DCAF0] hover:bg-[#0DCAF0] hover:text-black"
-                        >
-                          Back a step
-                        </Button>
+                    </div>
+
+                  </div>
+
+                </div>
+
+                {/* MAIN CONTENT */}
+                <div className="container mx-auto mt-10 flex flex-col lg:flex-row gap-10">
+
+                  {/* POSTER */}
+                  <div className="w-full lg:w-[30%] flex justify-center">
+                    <img
+                      className="rounded-2xl w-[60%] lg:w-full"
+                      src={`https://image.tmdb.org/t/p/w500${seriesDetails.poster_path}`}
+                      alt={seriesDetails.name}
+                    />
+                  </div>
+
+                  {/* INFO */}
+                  <div className="w-full lg:w-[70%] space-y-10">
+
+                    {/* OVERVIEW */}
+                    <div>
+                      <h2 className="text-[#0DCAF0] text-2xl font-bold mb-3">
+                        Overview
+                      </h2>
+
+                      <p className="text-gray-300 leading-7">
+                        {seriesDetails.overview}
+                      </p>
+                    </div>
+
+                    {/* CAST (SIMPLIFIED) */}
+                    <div>
+                      <h2 className="text-[#0DCAF0] text-2xl font-bold mb-3">
+                        Cast
+                      </h2>
+
+                      <div className="flex gap-4 overflow-x-auto pb-2">
+                        {cast?.slice(0, 5).map((member) => (
+                          <div key={member.id} className="bg-[#212529] p-3 rounded-xl min-w-[150px] text-center">
+                            <img
+                              className="w-full h-[160px] object-cover rounded-xl"
+                              src={
+                                member.profile_path
+                                  ? `https://image.tmdb.org/t/p/w300${member.profile_path}`
+                                  : img
+                              }
+                              alt={member.name}
+                            />
+                            <p className="font-bold">{member.name}</p>
+                            <p className="text-yellow-500 text-sm">Actor</p>
+                          </div>
+                        ))}
                       </div>
                     </div>
+
+                    {/* CREW (SIMPLIFIED) */}
+                    <div>
+                      <h2 className="text-[#0DCAF0] text-2xl font-bold mb-3">
+                        Crew
+                      </h2>
+
+                      <div className="flex gap-4 overflow-x-auto pb-2">
+                        {crew?.slice(0, 5).map((member) => (
+                          <div key={member.id} className="bg-[#212529] p-3 rounded-xl min-w-[150px] text-center">
+                            <p className="font-bold">{member.name}</p>
+                            <p className="text-yellow-500 text-sm">
+                              {member.job || member.department}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* ACTIONS */}
+                    <div className="flex flex-wrap justify-between items-center gap-6 text-white text-lg">
+
+                      <div className="flex flex-col items-center">
+                        <BiAddToQueue className="text-3xl" />
+                        <span>Add To Watchlist</span>
+                      </div>
+
+                      <div className="flex flex-col items-center">
+                        <IoStarOutline className="text-3xl text-yellow-500" />
+                        <span>Rate Series</span>
+                      </div>
+
+                      {/* TRAILER */}
+                      <Button onClick={handleOpen} variant="text" className="text-white">
+                        <FaVideo className="text-3xl text-red-500 mx-auto" />
+                        Play Trailer
+                      </Button>
+
+                    </div>
+
+                    {/* BACK BUTTON */}
+                    <div className="flex justify-center lg:justify-start">
+                      <Button
+                        onClick={backAstep}
+                        variant="outlined"
+                        className="border-[#0DCAF0] text-[#0DCAF0] hover:bg-[#0DCAF0] hover:text-black"
+                      >
+                        Back a step
+                      </Button>
+                    </div>
+
                   </div>
+
                 </div>
+
+                {/* TRAILER MODAL */}
+                <Dialog open={open} handler={handleOpen}>
+                  <DialogBody className="bg-gray-900">
+
+                    {videoSeries?.[0] && (
+                      <iframe
+                        className="w-full h-[400px] rounded-2xl"
+                        src={`https://www.youtube.com/embed/${videoSeries[0].key}`}
+                        title="Trailer"
+                        allowFullScreen
+                      />
+                    )}
+
+                  </DialogBody>
+
+                  <DialogFooter className="bg-gray-900">
+                    <Button variant="text" color="red" onClick={handleOpen}>
+                      Close
+                    </Button>
+                  </DialogFooter>
+
+                </Dialog>
+
               </div>
             </div>
           )}
-
+          //////////////////////// end of page one ////////////////////////
           {/* </div> */}
         </div>
-        {/* page two */}
+        ///////////////////////// page two (top billed cast)  ////////////////////////
         <h1 className="text-3xl text-[#0DCAF0] container mx-auto py-5 font-bold ">
           Top Billed Cast
         </h1>
@@ -442,86 +382,111 @@ const DetailsSeries = () => {
             </svg>
           </div>
         ) : (
-          <div className="flex justify-evenly w-full   ">
-            <div className="   w-[75%]  overflow-auto flex gap-2 container mx-auto">
-              {castShownSeries &&
-                castShownSeries.map((actor, i) => (
-                  <div className="" key={i}>
-                    <Link to={`/person/${actor.id}/hisname/${actor.name}`}>
-                      <Card className="w-[12rem] h-[26rem] bg-[#212529] rounded shadow-gray-900">
-                        <CardHeader
-                          floated={false}
-                          shadow={false}
-                          color="transparent"
-                          className="m-0 rounded w-full"
-                        >
-                          {actor.profile_path ? (
-                            <img
-                              src={`https://image.tmdb.org/t/p/w600_and_h900_bestv2${actor.profile_path}`}
-                              alt="ui/ux review check"
-                            />
-                          ) : (
-                            <img src={img} className="w-full h-[18rem]" />
-                          )}
-                        </CardHeader>
-                        <CardBody className=" text-1xl">
-                          <div
-                            variant="h4"
-                            className="flex flex-col  text-white gap-y-2"
-                          >
-                            <h1 className="text-xl font-bold"> {actor.name}</h1>
-                            <h1 className="text-yellow-800 text-xl">
-                              {" "}
-                              {actor.character}
-                            </h1>
-                          </div>
-                        </CardBody>
-                      </Card>
-                    </Link>
-                  </div>
+          <div className="container mx-auto flex flex-col lg:flex-row gap-10">
+
+            {/* CAST SLIDER */}
+            <div className="w-full lg:w-[75%]">
+
+              <div className="flex gap-4 overflow-x-auto pb-4 scroll-smooth snap-x">
+
+                {castShownSeries?.map((actor) => (
+                  <Link
+                    key={actor.id}
+                    to={`/person/${actor.id}/hisname/${actor.name}`}
+                    className="flex-shrink-0 snap-start"
+                  >
+
+                    <Card className="w-48 bg-[#212529] rounded-xl overflow-hidden hover:scale-105 transition-transform duration-300">
+
+                      <CardHeader className="p-0">
+                        <img
+                          className="w-full h-[18rem] object-cover"
+                          src={
+                            actor.profile_path
+                              ? `https://image.tmdb.org/t/p/w500${actor.profile_path}`
+                              : img
+                          }
+                          alt={actor.name}
+                        />
+                      </CardHeader>
+
+                      <CardBody className="text-white text-center space-y-2">
+
+                        <h1 className="font-bold text-sm">
+                          {actor.name}
+                        </h1>
+
+                        <h2 className="text-yellow-500 text-sm">
+                          {actor.character}
+                        </h2>
+
+                      </CardBody>
+
+                    </Card>
+
+                  </Link>
                 ))}
-            </div>
-            <div className="  ">
-              <div className="flex gap-x-3 text-[#0DCAF0] text-3xl">
-                {/* amer */}
-                <h1 className="hover:text-4xl">
-                  <FaFacebook />
-                </h1>
-                <h1 className="hover:text-4xl">
-                  <FaInstagram />
-                </h1>
-                <h1 className="hover:text-4xl">
-                  <FaTwitter />
-                </h1>
+
               </div>
-              <div className="flex justify-center flex-col gap-y-7">
-                <div className="text-white text-2xl mt-10">
-                  <h1>Status</h1>
-                  <h1 className="text-[#0DCAF0] mt-2">
-                    {seriesDetails.status}
-                  </h1>
-                </div>
-                <div className="text-white text-2xl">
-                  <h1>Budget</h1>
-                  <h1 className="text-[#0DCAF0] mt-2">
-                    {seriesDetails.budget}
-                  </h1>
-                </div>
-                <div className="text-white text-2xl">
-                  <h1>original_lang</h1>
-                  <h1 className="text-[#0DCAF0] mt-2">
-                    {seriesDetails.original_language?.toUpperCase()}
-                  </h1>
+
+            </div>
+
+            {/* SIDE PANEL */}
+            <div className="w-full lg:w-[25%] space-y-8">
+
+              {/* SOCIAL */}
+              <div className="bg-[#212529] p-5 rounded-2xl">
+
+                <div className="flex gap-4 text-[#0DCAF0] text-2xl justify-center">
+
+                  <FaFacebook className="hover:scale-110 transition" />
+                  <FaInstagram className="hover:scale-110 transition" />
+                  <FaTwitter className="hover:scale-110 transition" />
+
                 </div>
 
-                <div className="text-white text-2xl">
-                  <h1>revenue</h1>
-                  <h1 className="text-[#0DCAF0] mt-2">
-                    {seriesDetails.revenue}
-                  </h1>
-                </div>
               </div>
+
+              {/* INFO */}
+              <div className="bg-[#212529] p-5 rounded-2xl space-y-6">
+
+                <div>
+                  <h1 className="text-white text-xl">Status</h1>
+                  <p className="text-[#0DCAF0]">
+                    {seriesDetails.status}
+                  </p>
+                </div>
+
+                <div>
+                  <h1 className="text-white text-xl">Original Language</h1>
+                  <p className="text-[#0DCAF0]">
+                    {seriesDetails.original_language?.toUpperCase()}
+                  </p>
+                </div>
+
+                {/* optional fields safe check */}
+                {seriesDetails.budget !== undefined && (
+                  <div>
+                    <h1 className="text-white text-xl">Budget</h1>
+                    <p className="text-[#0DCAF0]">
+                      {seriesDetails.budget}
+                    </p>
+                  </div>
+                )}
+
+                {seriesDetails.revenue !== undefined && (
+                  <div>
+                    <h1 className="text-white text-xl">Revenue</h1>
+                    <p className="text-[#0DCAF0]">
+                      {seriesDetails.revenue}
+                    </p>
+                  </div>
+                )}
+
+              </div>
+
             </div>
+
           </div>
         )}
         <div className="container mx-auto mt-2  text-[#0DCAF0]  ">
@@ -533,100 +498,112 @@ const DetailsSeries = () => {
             Full Cast And Crew
           </Button>
         </div>
+        ////////////////////////// end of top billed cast //////////////////////////
+        
+        ///////////////////////// season (last season) ////////////////////////
         {/* season */}
-        <div className="container mx-auto ">
-          {" "}
-          <h1 className="text-3xl text-[#0DCAF0] container mx-auto py-5 font-bold text-center md:text-start ">
+        <div className="container mx-auto">
+
+          {/* TITLE */}
+          <h1 className="text-3xl text-[#0DCAF0] font-bold py-5 text-center md:text-start">
             Last Season
           </h1>
-          {seriesDetails &&
-            seriesDetails.seasons?.slice(-1).map((last, key) => (
-              <div
-                className="flex flex-col justify-center items-center md:justify-start md:items-start"
-                key={key}
-              >
-                {" "}
-                <Card className=" md:mx-0 w-[75%] md:flex-row bg-gray-900 flex flex-col   ">
-                  <CardHeader
-                    // shadow={false}
-                    // floated={false}
 
-                    className="rounded-[3em] m-0 md:w-[100%]    bg-gray-900 w-full flex justify-center items-center "
-                  >
-                    {last.poster_path ? (
-                      <img
-                        src={`https://image.tmdb.org/t/p/w600_and_h900_bestv2${last.poster_path}`}
-                        alt="logo"
-                        className="rounded-[3em] ps-5 pt-5 pb-5 w-[70%] md:w-[90%] md:me-5  lg:w-[60%] "
-                      />
-                    ) : (
-                      <img
-                        src={fakeImg}
-                        alt="logo"
-                        className=" ps-5 pt-5 pb-5 w-[70%] md:w-[80%] md:me-5  lg:w-[60%]   rounded-[3em]"
-                      />
-                    )}
-                  </CardHeader>
-                  <CardBody className="w-full  ">
-                    <div className=" font-bold text-white flex flex-col    ">
-                      <div className="flex flex-col md:gap-y-5   2xl:flex-row items-center justify-evenly  text-2xl text-[#0DCAF0] ">
-                        <h1> Season {last.season_number}</h1>
-                        <div className="bg-white text-black flex rounded py-2 px-2 my-5 md:my-0 ">
-                          <h1>{last.vote_average}</h1>
-                          <FaStar className="me-0 md:me-2" />{" "}
-                        </div>
-                        <h1 className="text-[#0DCAF0] ">
-                          {last.air_date?.slice(0, 4)} | {last.episode_count}{" "}
-                          Episodes
-                        </h1>
-                      </div>
+          {seriesDetails?.seasons?.slice(-1).map((last) => (
 
-                      {last.overview ? (
-                        <h1 className=" text-gray-300 mt-10 ">
-                          {" "}
-                          <ShowMoreText
-                            width={550}
-                            lines={6}
-                            more="Show more"
-                            less="Show less"
-                            className="content-css"
-                            anchorClass="show-more-less-clickable"
-                            // onClick={this.executeOnClick}
-                            expanded={false}
-                            // width={280}
-                            truncatedEndingComponent={"... "}
-                          >
-                            {last.overview}
-                          </ShowMoreText>
-                        </h1>
-                      ) : (
-                        <h1 className="font-bold text-[white] mt-10 text-[21px] text-center lg:text-start">
-                          This Season Doesn't Have Overview Yet
-                        </h1>
-                      )}
+            <div key={last.id} className="flex flex-col items-center md:items-start">
+
+              {/* CARD */}
+              <div className="w-[90%] bg-[#212529] rounded-2xl p-5 flex flex-col lg:flex-row gap-6">
+
+                {/* POSTER */}
+                <div className="flex justify-center lg:w-[30%]">
+
+                  <img
+                    className="rounded-2xl w-[60%] lg:w-full object-cover"
+                    src={
+                      last.poster_path
+                        ? `https://image.tmdb.org/t/p/w500${last.poster_path}`
+                        : fakeImg
+                    }
+                    alt={`Season ${last.season_number}`}
+                  />
+
+                </div>
+
+                {/* INFO */}
+                <div className="lg:w-[70%] space-y-6">
+
+                  {/* HEADER INFO */}
+                  <div className="flex flex-wrap justify-between items-center text-[#0DCAF0] gap-4">
+
+                    <h1 className="text-xl font-bold">
+                      Season {last.season_number}
+                    </h1>
+
+                    <div className="flex items-center gap-2 bg-white text-black px-3 py-1 rounded">
+                      <FaStar className="text-yellow-500" />
+                      {last.vote_average}
                     </div>
-                    <div className="  ">
-                      <Link
-                        className="text-[#0DCAF0]  hover:underline font-bold flex justify-center items-center mt-10  "
-                        to={`/detailssereis/${idSeries}/season/${last.season_number}`}
+
+                    <span className="text-sm">
+                      {last.air_date?.slice(0, 4)} • {last.episode_count} Episodes
+                    </span>
+
+                  </div>
+
+                  {/* OVERVIEW */}
+                  <div className="text-gray-300">
+
+                    {last.overview ? (
+                      <ShowMoreText
+                        lines={5}
+                        more="Show more"
+                        less="Show less"
                       >
-                        All Episodes
-                      </Link>
-                    </div>
-                  </CardBody>
-                </Card>
-                <Link
-                  className="text-[#0DCAF0]  hover:underline font-bold     "
-                  to={`/detailssereis/${idSeries}/name/${nameSeries}`}
-                >
-                  All Seasons
-                </Link>
+                        {last.overview}
+                      </ShowMoreText>
+                    ) : (
+                      <p className="text-white font-semibold">
+                        No overview available for this season
+                      </p>
+                    )}
+
+                  </div>
+
+                  {/* ACTIONS */}
+                  <div className="flex flex-wrap gap-5">
+
+                    <Link
+                      to={`/detailssereis/${idSeries}/season/${last.season_number}`}
+                      className="text-[#0DCAF0] hover:underline font-bold"
+                    >
+                      All Episodes →
+                    </Link>
+
+                    <Link
+                      to={`/detailssereis/${idSeries}/name/${nameSeries}`}
+                      className="text-[#0DCAF0] hover:underline font-bold"
+                    >
+                      All Seasons →
+                    </Link>
+
+                  </div>
+
+                </div>
+
               </div>
-            ))}
+
+            </div>
+
+          ))}
+
         </div>
 
-        {/* /season */}
-        {/* reviews */}
+       ////////////////////////// end of season (last season) ////////////////////////
+     
+
+       ///////////////////////// reviews ////////////////////////
         {reviewsSeriesLoading ? (
           <div className=" grid min-h-[140px] w-full place-items-center  overflow-x-scroll rounded-lg p-6 lg:overflow-visible h-screen justify-items-center items-center">
             <svg
@@ -655,80 +632,91 @@ const DetailsSeries = () => {
             </svg>
           </div>
         ) : (
-          <div className=" w-full flex flex-col  text-white container mx-auto">
+          <div className="w-full flex flex-col text-white container mx-auto">
+            {/* header */}
             <h1 className="text-[#0DCAF0] text-3xl text-center md:text-start mt-5">
               Social
             </h1>
-            <h1 className="text-white font-bold  mt-10 text-2xl text-center md:text-start mb-10 md:mb-0">
+
+            <h1 className="text-white font-bold mt-10 text-2xl text-center md:text-start mb-10">
               REVIEWS{" "}
               <span className="text-[#0DCAF0]">
-                {results && results.length}
+                {results?.length}
               </span>
             </h1>
+
             {results && results.length >= 1 ? (
-              <div className="">
-                {results.map(
-                  (review, i) =>
-                    i == 0 && (
-                      <div
-                        className="flex justify-center items-center md:flex md:justify-start"
-                        key={i}
-                      >
-                        <div className=" w-[75%] bg-[#212529]  rounded-2xl py-5">
-                          <div className="container mx-auto w-[70%]  flex flex-col gap-5 mt-5">
-                            <h1 className="text-3xl">
-                              A Review by{" "}
-                              <span className="text-[#0DCAF0]">
-                                {review.author}
-                              </span>
-                            </h1>
-                            <h1 className="text-2xl">
-                              Written by{" "}
-                              <span className="text-[#0DCAF0]">
-                                {review.author}
-                              </span>{" "}
-                              on{" "}
-                              <span className="text-[#0DCAF0]">
-                                {review.created_at
-                                  .split("")
-                                  .slice(0, 10)
-                                  .join("")}
-                              </span>
-                              {}
-                            </h1>
-                            <h1>
-                              <span className="text-[#0DCAF0] text-2xl font-bold">
-                                Content :-
-                              </span>
-                              <ShowMoreText width={550} className="text-xl">
-                                {review.content}
-                              </ShowMoreText>
-                            </h1>
-                          </div>
+              <div className="flex flex-col gap-10">
+
+                {results.slice(0, 1).map((review, i) => (
+                  <div key={i} className="flex justify-center md:justify-start">
+
+                    <div className="w-[90%] md:w-[75%] bg-[#212529] rounded-2xl p-6 shadow-lg">
+
+                      {/* author + rating */}
+                      <div className="flex flex-col md:flex-row md:justify-between gap-5">
+
+                        <h1 className="text-2xl md:text-3xl font-bold">
+                          A Review by{" "}
+                          <span className="text-[#0DCAF0]">
+                            {review.author}
+                          </span>
+                        </h1>
+
+                        <div className="flex items-center justify-center gap-2 border border-gray-600 px-4 py-2 rounded-xl w-fit">
+                          ⭐ {review.author_details?.rating || "0"}
                         </div>
                       </div>
-                    )
-                )}
+
+                      {/* date */}
+                      <h1 className="text-lg mt-5 text-gray-300">
+                        Written on{" "}
+                        <span className="text-[#0DCAF0]">
+                          {review.created_at?.slice(0, 10)}
+                        </span>
+                      </h1>
+
+                      {/* content */}
+                      <div className="mt-5 text-gray-300 leading-relaxed">
+                        <span className="text-[#0DCAF0] font-bold text-xl">
+                          Content:
+                        </span>
+
+                        <div className="mt-2 text-lg">
+                          <ShowMoreText width={550}>
+                            {review.content}
+                          </ShowMoreText>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
             ) : (
-              <div className="text-3xl  bg-[#212529]  rounded-2xl py-5 font-bold text-center my-10 flex justify-center flex-col md:flex-row">
-                We don't have any reviews for{"  "}
-                <span className="text-[#0DCAF0] ms-3 mt-5 md:mt-0">
-                  {" "}
-                  {seriesDetails.name}
+              <div className="text-2xl bg-[#212529] rounded-2xl py-6 font-bold text-center my-10">
+                We don't have any reviews for{" "}
+                <span className="text-[#0DCAF0] ms-2">
+                  {seriesDetails?.name}
                 </span>
               </div>
             )}
+
+            {/* all reviews link */}
             {results && results.length >= 1 && (
-              <Link
-                to={`/Detailsseries/${idSeries}`}
-                className="text-[#0DCAF0] mt-1 hover:underline  text-center md:text-start font-bold "
-              >
-                All Reviews
-              </Link>
+              <div className="w-full flex justify-center md:justify-start mt-6">
+                <Link
+                  to={`/Detailsseries/${idSeries}`}
+                  className="text-[#0DCAF0] text-lg font-bold hover:underline transition-all duration-200"
+                >
+                  All Reviews
+                </Link>
+              </div>
             )}
           </div>
         )}
+        ////////////////////////////// end of reviews ////////////////////////
+        
+        // ///////////////////////// videos, backdrops, posters ////////////////////////
         {videoSeriesLoading ? (
           <div className=" grid min-h-[140px] w-full place-items-center  overflow-x-scroll rounded-lg p-6 lg:overflow-visible h-screen justify-items-center items-center">
             <svg
@@ -757,161 +745,127 @@ const DetailsSeries = () => {
             </svg>
           </div>
         ) : (
-          <div className="  flex flex-col gap-8 text-white   container mx-auto mt-10 ">
-            <h1 className="text-[#0DCAF0] text-3xl text-center md:text-start">
+          <div className="flex flex-col gap-8 text-white container mx-auto mt-10">
+
+            <h1 className="text-[#0DCAF0] text-3xl text-center md:text-start font-bold">
               Media
             </h1>
-            <div className="">
-              <Tabs value="html" className=" text-center md:text-start ">
-                <TabsHeader className=" w-[30%] flex flex-col items-center justify-center lg:flex-row lg:w-[40%]  bg-transparent  border-2 border-gray-700 rounded-2xl">
-                  {data.map(({ label, value, name }) => (
-                    <Tab
-                      key={value}
-                      value={value}
-                      className=" flex justify-center md:justify-start bg-transparent  "
-                    >
-                      <Breadcrumbs className=" bg-transparent underline underline-offset-8 decoration-purple-800     ">
-                        {value == "html" ? (
-                          <h1 className="  text-purple-900  font-bold  focus-visible:ring  ">
-                            {label} {videoSeries && videoSeries.length}
-                          </h1>
-                        ) : value == "react" ? (
-                          <h1 className=" font-bold text-purple-900">
-                            {label} {backdrops && backdrops.length}
-                          </h1>
-                        ) : (
-                          <h1 className=" font-bold text-purple-900">
-                            {label} {posters && posters.length}
-                          </h1>
-                        )}
-                      </Breadcrumbs>
-                    </Tab>
-                  ))}
-                </TabsHeader>
-                <TabsBody className=" ">
-                  {data.map(
-                    ({ value, desc }, i) =>
-                      i <= 5 && (
-                        <div key={i} className="">
-                          <TabPanel value={value}>
-                            {value == "html" ? (
-                              <div className="w-[75%] flex overflow-auto gap-6">
-                                {videoSeries &&
-                                  videoSeries.map(
-                                    (serie, i) =>
-                                      i <= 5 && (
-                                        <div className="" key={i}>
-                                          <iframe
-                                            width="320"
-                                            height="320"
-                                            src={`https://www.youtube.com/embed/${serie.key}?si=bLuvl3WnAUMERPL9`}
-                                            title="YouTube video player"
-                                            frameBorder="0"
-                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                            referrerPolicy="strict-origin-when-cross-origin"
-                                            allowFullScreen
-                                          ></iframe>
-                                        </div>
-                                      )
-                                  )}
-                              </div>
-                            ) : (
-                              ""
-                            )}
-                          </TabPanel>
-                          <TabPanel value={value} className=" ">
-                            {value == "react" && (
-                              <div className="  flex flex-col  md:flex-row  gap-6  ">
-                                {backdrops &&
-                                  backdrops.map(
-                                    (drop, i) =>
-                                      i <= 5 && (
-                                        <div
-                                          className="flex justify-center rounded-[3em] "
-                                          key={i}
-                                        >
-                                          <img
-                                            className="rounded-[2em] "
-                                            src={`https://image.tmdb.org/t/p/w600_and_h900_bestv2${drop.file_path}`}
-                                            alt=""
-                                            width={200}
-                                            height={200}
-                                          />
-                                        </div>
-                                      )
-                                  )}
-                              </div>
-                            )}
-                          </TabPanel>
 
-                          <TabPanel value={value}>
-                            {value == "vue" && (
-                              <div className=" flex  gap-6  flex-col  md:flex-row ">
-                                {posters &&
-                                  posters.map(
-                                    (poster, i) =>
-                                      i <= 5 && (
-                                        <div
-                                          className="flex justify-center rounded-[3em]"
-                                          key={i}
-                                        >
-                                          <img
-                                            src={`https://image.tmdb.org/t/p/w600_and_h900_bestv2${poster.file_path}`}
-                                            alt=""
-                                            className="rounded-[2em]"
-                                            width={200}
-                                            height={200}
-                                          />
-                                        </div>
-                                      )
-                                  )}
-                              </div>
-                            )}
-                            <div className="">
-                              {value == "html"
-                                ? videoSeries &&
-                                  videoSeries.length > 2 && (
-                                    <Button
-                                      onClick={aboutVideoSeries}
-                                      className="text-inherit  hover:text-[white]  "
-                                    >
-                                      All Videos
-                                    </Button>
-                                  )
-                                : value == "react"
-                                ? backdrops &&
-                                  backdrops.length > 6 && (
-                                    <Button
-                                      onClick={aboutBackDropsSeries}
-                                      // to="/"
-                                      className="text-inherit  hover:text-[white] "
-                                    >
-                                      All BackDrops
-                                    </Button>
-                                  )
-                                : value == "vue"
-                                ? posters &&
-                                  posters.length > 6 && (
-                                    <Button
-                                      onClick={aboutPostersSeries}
-                                      // to="/"
-                                      className="text-inherit  hover:text-[white]  mt-10"
-                                    >
-                                      All Posters
-                                    </Button>
-                                  )
-                                : ""}
-                            </div>
-                          </TabPanel>
-                        </div>
-                      )
-                  )}
-                </TabsBody>
-              </Tabs>
-            </div>
+            <Tabs value="html" className="bg-transparent">
+
+              {/* Tabs Header (EXACT Movies Style) */}
+              <TabsHeader className="flex w-full md:w-[50%] mx-auto bg-transparent border border-gray-700 rounded-2xl p-1">
+
+                {data.map(({ label, value }) => (
+                  <Tab
+                    key={value}
+                    value={value}
+                    className="flex-1 text-center py-2 rounded-xl transition-all"
+                  >
+                    <div className="flex items-center justify-center gap-2 text-purple-900 font-bold">
+
+                      <span>{label}</span>
+
+                      <span className="text-xs bg-purple-900/20 px-2 py-0.5 rounded-full">
+                        {value === "html"
+                          ? videoSeries?.length
+                          : value === "react"
+                            ? backdrops?.length
+                            : posters?.length}
+                      </span>
+
+                    </div>
+                  </Tab>
+                ))}
+
+              </TabsHeader>
+
+              {/* Tabs Body */}
+              <TabsBody className="mt-6">
+
+                {data.map(({ value }, i) => (
+                  <TabPanel key={i} value={value} className="space-y-6">
+
+                    {/* Videos */}
+                    {value === "html" && (
+                      <div className="flex gap-4 overflow-x-auto pb-2">
+                        {videoSeries?.slice(0, 6).map((video, i) => (
+                          <iframe
+                            key={i}
+                            width="320"
+                            height="220"
+                            className="rounded-xl flex-shrink-0"
+                            src={`https://www.youtube.com/embed/${video.key}`}
+                            title="video"
+                            allowFullScreen
+                          />
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Backdrops */}
+                    {value === "react" && (
+                      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        {backdrops?.slice(0, 6).map((drop, i) => (
+                          <img
+                            key={i}
+                            className="rounded-xl w-full object-cover"
+                            src={`https://image.tmdb.org/t/p/w500${drop.file_path}`}
+                            alt=""
+                          />
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Posters */}
+                    {value === "vue" && (
+                      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                        {posters?.slice(0, 6).map((poster, i) => (
+                          <img
+                            key={i}
+                            className="rounded-xl w-full object-cover"
+                            src={`https://image.tmdb.org/t/p/w500${poster.file_path}`}
+                            alt=""
+                          />
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Buttons (same Movies behavior) */}
+                    <div className="flex justify-center">
+
+                      {value === "html" && videoSeries?.length > 6 && (
+                        <Button onClick={aboutVideoSeries}>
+                          All Videos
+                        </Button>
+                      )}
+
+                      {value === "react" && backdrops?.length > 6 && (
+                        <Button onClick={aboutBackDropsSeries}>
+                          All Backdrops
+                        </Button>
+                      )}
+
+                      {value === "vue" && posters?.length > 6 && (
+                        <Button onClick={aboutPostersSeries}>
+                          All Posters
+                        </Button>
+                      )}
+
+                    </div>
+
+                  </TabPanel>
+                ))}
+
+              </TabsBody>
+
+            </Tabs>
           </div>
         )}
-        {/* s__ recommend serie */}
+        // ///////////////////////// end of videos, backdrops, posters ////////////////////////
+       
+       
+        /////////////////////////// recommendations videos ///////////////////////////
         {recommendationLoadingSeries ? (
           <div className=" grid min-h-[140px] w-full place-items-center  overflow-x-scroll rounded-lg p-6 lg:overflow-visible h-screen justify-items-center items-center">
             <svg
@@ -940,56 +894,100 @@ const DetailsSeries = () => {
             </svg>
           </div>
         ) : (
-          <div className=" container mx-auto flex flex-col">
+          <div className="container mx-auto flex flex-col">
+
             <h1 className="text-2xl font-bold text-[#0DCAF0] my-10 text-center md:text-start">
               RECOMMENDATIONS
             </h1>
-            {recommendationSeries.length >= 1 ? (
+
+            {recommendationSeries?.length > 0 ? (
+
               <div className="w-full flex justify-center md:justify-start">
-                <div className="w-[75%] flex overflow-auto gap-6  ">
-                  {recommendationSeries.map((recoserie, i) => (
-                    <div className="" key={i}>
-                      <Card
-                        className="mt-6 w-60 md:w-96 bg-gray-900  font-bold "
-                        onClick={() => dispatch(aboutRecommend())}
-                      >
-                        <Link
-                          to={`/series/${recoserie.id}/title/${recoserie.name}`}
-                        >
-                          <CardHeader color="white" className="relative h-96">
-                            <img
-                              src={`https://image.tmdb.org/t/p/w600_and_h900_bestv2${recoserie.poster_path}`}
-                              className="w-[150%] h-[100%] "
-                              alt="card-image"
-                            />
-                          </CardHeader>
-                          <CardBody>
-                            <div
-                              variant="h5"
-                              color="white"
-                              className="mb-2 text-white"
-                            >
-                              {recoserie.name}
+
+                {/* SCROLL CONTAINER */}
+                <div className="w-full md:w-[90%] flex gap-6 overflow-x-auto pb-4 scroll-smooth snap-x">
+
+                  {recommendationSeries.map((series) => (
+                    <Link
+                      key={series.id}
+                      to={`/series/${series.id}/title/${series.original_name}`}
+                      className="flex-shrink-0 snap-start"
+                    >
+
+                      <Card className="w-60 md:w-72 bg-gray-900 rounded-xl overflow-hidden hover:scale-105 transition-all duration-300">
+
+                        {/* IMAGE */}
+                        <CardHeader className="p-0 relative">
+
+                          <img
+                            className="w-full h-[18rem] object-cover"
+                            src={`https://image.tmdb.org/t/p/w500${series.poster_path}`}
+                            alt={series.name}
+                          />
+
+                          {/* TOP BADGE */}
+                          <div className="absolute top-2 left-2 bg-black/70 text-white text-xs px-2 py-1 rounded">
+                            {series.media_type || "tv"}
+                          </div>
+
+                        </CardHeader>
+
+                        {/* CONTENT */}
+                        <CardBody className="text-white space-y-2">
+
+                          {/* TITLE */}
+                          <h2 className="font-bold text-sm md:text-base line-clamp-2">
+                            {series.name}
+                          </h2>
+
+                          {/* INFO ROW */}
+                          <div className="flex items-center justify-between text-xs text-gray-400">
+
+                            {/* RATING */}
+                            <div className="flex items-center gap-1">
+                              ⭐ {series.vote_average?.toFixed(1)}
                             </div>
-                          </CardBody>
-                        </Link>
+
+                            {/* YEAR */}
+                            <div>
+                              {series.first_air_date?.slice(0, 4)}
+                            </div>
+
+                          </div>
+
+                          {/* EXTRA INFO */}
+                          <div className="flex items-center justify-between text-xs text-gray-500">
+
+                            <span>{series.original_language?.toUpperCase()}</span>
+
+                            <span>{series.popularity?.toFixed(0)} pop</span>
+
+                          </div>
+
+                        </CardBody>
+
                       </Card>
-                    </div>
+
+                    </Link>
                   ))}
+
                 </div>
+
               </div>
+
             ) : (
-              <div className="text-white text-2xl my-5  w-[75%] h-20 bg-gray-900 rounded-2xl flex justify-center items-center flex-col md:flex-row">
-                Sorry We Don't Have Any Recommendation For This serie
-                <div className="ms-2 text-[#0DCAF0] mt-5 md:mt-0 ">
-                  <CgSmileSad /> {seriesDetails.name}
-                </div>
+
+              <div className="text-white text-xl my-5 w-full md:w-[75%] h-24 bg-gray-900 rounded-2xl flex justify-center items-center gap-2">
+                Sorry, we don't have any recommendations for this series
+                <CgSmileSad className="text-[#0DCAF0]" />
               </div>
+
             )}
+
           </div>
         )}
       </div>
-      {/* )}` */}
+      
     </div>
   );
 };

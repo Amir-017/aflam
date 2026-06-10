@@ -95,93 +95,99 @@ const AllEpisodes = () => {
             </div>
           </div>
 
-          <div className="container mx-auto flex flex-col justify-center items-center lg:justify-start  gap-x-10 gap-y-10 ">
-            {" "}
-            <h1 className="text-3xl text-[#0DCAF0] container mx-auto py-5 font-bold text-center md:text-start ">
+          <div className="container mx-auto flex flex-col gap-8">
+
+            {/* Title */}
+            <h1 className="text-3xl text-[#0DCAF0] font-bold text-center md:text-start">
               All Episodes
             </h1>
-            {seriesDetails &&
-              episodes.map((last, key) => (
-                <div className="w-[70%] md:w-[90%] lg:w-[100%]" key={key}>
-                  <Card className=" md:mx-0  lg:flex-row bg-gray-900 flex flex-col    ">
-                    <div
-                      //   shadow={true}
-                      //   floated={true}
 
-                      className=" m-0   lg:w-1/5   shrink-0 bg-gray-900 w-full flex justify-center items-center  rounded-[3em]"
-                    >
-                      {last.still_path ? (
-                        <img
-                          src={`https://image.tmdb.org/t/p/w600_and_h900_bestv2${last.still_path}`}
-                          alt="logo"
-                          className=" ps-5 pt-5 pb-5 w-[70%] md:w-[80%] md:me-5  lg:w-[70%] rounded-[2em]"
-                        />
-                      ) : (
-                        <img
-                          src={fakeImg}
-                          alt="logo"
-                          className=" ps-5 pt-5 pb-5 w-[70%] md:w-[80%] md:me-5  lg:w-[70%] rounded-[2em]"
-                        />
-                      )}
-                    </div>
-                    <CardBody className="w-full   ">
-                      <div className=" font-bold text-white flex flex-col gap-y-5    ">
-                        <div className="flex flex-col   md:flex-col lg:flex-row lg:gap-x-5 md:gap-y-5 items-center justify-evenly lg:items-start lg:justify-between  text-2xl">
-                          <h1 className="text-white">
-                            {" "}
-                            Episode{" "}
-                            <span className="text-[#0DCAF0]">
-                              {last.episode_number}
-                            </span>
-                          </h1>
-                          <h1 className="text-white">
-                            {" "}
-                            Name:{" "}
-                            <span className="text-[#0DCAF0]">{last.name}</span>
-                          </h1>
+            {episodes?.map((episode) => (
 
-                          <div className="flex flex-col">
-                            <div className="bg-white text-black flex rounded w-32 my-5 md:my-0  justify-center items-center ">
-                              <h1>{last.vote_average}</h1>
-                              <FaStar className="me-0 md:me-2" />{" "}
-                            </div>
-                            <h1 className="text-[#0DCAF0]">{last.air_date}</h1>
-                          </div>
-                        </div>
+              <Card
+                key={episode.id || episode.episode_number}
+                className="bg-gray-900 flex flex-col lg:flex-row rounded-2xl overflow-hidden shadow-lg hover:scale-[1.01] transition-all duration-300"
+              >
 
-                        {last.overview ? (
-                          <h1 className="font-bold text-gray-300 mt-10 text-[16px] text-center lg:text-start">
-                            {" "}
-                            <ShowMoreText
-                              width={550}
-                              lines={6}
-                              more="Show more"
-                              less="Show less"
-                              className="content-css"
-                              anchorClass="show-more-less-clickable"
-                              expanded={false}
-                              truncatedEndingComponent={"... "}
-                            >
-                              {last.overview}
-                            </ShowMoreText>
-                          </h1>
-                        ) : (
-                          <h1 className="font-bold text-[white] mt-10 text-[16px] text-center lg:text-start">
-                            This Season Doesn't Have Overview Yet
-                          </h1>
-                        )}
-                      </div>
-                    </CardBody>
-                  </Card>
-                  <Link
-                    className="text-[#0DCAF0] mt-3 hover:underline  text-center lg:text-start flex justify-start items-end"
-                    to={`/detailssereis/${idseries}/season/${last.season_number}/episode/${last.episode_number}`}
-                    // to="/"
-                  >
-                    All Cast & crew
-                  </Link>
+                {/* IMAGE */}
+                <div className="lg:w-1/5 w-full flex justify-center items-center p-4">
+
+                  <img
+                    src={
+                      episode.still_path
+                        ? `https://image.tmdb.org/t/p/w500${episode.still_path}`
+                        : fakeImg
+                    }
+                    alt={episode.name}
+                    className="rounded-xl w-full max-w-[220px] object-cover"
+                  />
+
                 </div>
-              ))}
+
+                {/* CONTENT */}
+                <CardBody className="w-full text-white flex flex-col gap-4 p-6">
+
+                  {/* HEADER ROW */}
+                  <div className="flex flex-col lg:flex-row justify-between gap-4">
+
+                    <h1 className="text-xl font-bold">
+                      Episode{" "}
+                      <span className="text-[#0DCAF0]">
+                        {episode.episode_number}
+                      </span>
+                    </h1>
+
+                    <h1 className="text-xl font-bold">
+                      Name:{" "}
+                      <span className="text-[#0DCAF0]">
+                        {episode.name}
+                      </span>
+                    </h1>
+
+                    {/* RATING */}
+                    <div className="flex items-center gap-2 bg-white text-black px-3 py-1 rounded-lg w-fit">
+                      ⭐ {episode.vote_average}
+                    </div>
+
+                  </div>
+
+                  {/* DATE */}
+                  <div className="text-[#0DCAF0] text-sm">
+                    {episode.air_date}
+                  </div>
+
+                  {/* OVERVIEW */}
+                  <div className="text-gray-300 text-sm leading-relaxed">
+                    {episode.overview ? (
+                      <ShowMoreText
+                        width={550}
+                        lines={4}
+                        more="Show more"
+                        less="Show less"
+                      >
+                        {episode.overview}
+                      </ShowMoreText>
+                    ) : (
+                      <span className="text-white">
+                        No overview available for this episode.
+                      </span>
+                    )}
+                  </div>
+
+                  {/* LINK */}
+                  <Link
+                    to={`/detailssereis/${idseries}/season/${episode.season_number}/episode/${episode.episode_number}`}
+                    className="text-[#0DCAF0] hover:underline font-bold text-sm"
+                  >
+                    View Cast & Crew
+                  </Link>
+
+                </CardBody>
+
+              </Card>
+
+            ))}
+
           </div>
         </div>
       )}

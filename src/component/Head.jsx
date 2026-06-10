@@ -17,7 +17,7 @@ import {
   aboutMovie,
   aboutSearch,
   aboutSeries,
-  del,
+  hideMenuSearch,
   getSearchMovies,
   getSearchSeries,
 } from "../SystmeRdx/Slices/moviesSlices/searchMovies";
@@ -61,7 +61,7 @@ const Head = () => {
     dispatch(getMoviesPage());
   }, []);
 
-  const amer = (e) => {
+  const searchAll = (e) => {
     dispatch(getSearchMovies(e.target.value));
     dispatch(getSearchSeries(e.target.value));
     setMyCheckKeyUp(e.target.value);
@@ -69,207 +69,227 @@ const Head = () => {
   };
 
   return (
-    <div className="container mx-auto  sticky top-0 z-10 w-full h-max  rounded-2xl px-4 py-2 lg:px-8 lg:py-4 flex justify-center items-center   ">
-      <div className="relative w-full ">
-        <Navbar className="bg-transparent border-[#0DCAF0] border-solid border-2 ">
-          <div className="container mx-auto flex flex-wrap items-center justify-between ">
+    <div className="container mx-auto sticky top-0 z-10 w-full rounded-2xl px-4 py-2 lg:px-8 lg:py-4 flex justify-center items-center">
+      <div className="relative w-full">
+
+        <Navbar className="bg-transparent border border-[#0DCAF0] rounded-2xl px-3 py-2">
+          <div className="container mx-auto flex flex-wrap items-center justify-between gap-4">
+
+            {/* Logo */}
             <Typography
               as={Link}
               to="/"
               variant="h6"
-              className="mr-4 text-2xl cursor-pointer py-1.5 lg:ml-2 flex  "
+              className="text-2xl cursor-pointer flex items-center gap-2"
             >
               <em>Redux Movies</em>
-              <span className=" text-3xl ms-1 text-[#0DCAF0]">
+              <span className="text-3xl text-[#0DCAF0]">
                 <BiMoviePlay />
               </span>
             </Typography>
-            <div className="hidden lg:block">{navList}</div>
-            <div className="hidden items-center gap-x-2 lg:flex lg:w-full lg:justify-center lg:items-center xl:w-[53%] xl:justify-start xl:items-start    ">
-              <div className="relative flex w-full gap-2 md:w-max ">
+
+            {/* Desktop Nav */}
+            <div className="hidden lg:block">
+              {navList}
+            </div>
+
+            {/* Search Section (Desktop) */}
+            <div className="hidden lg:flex items-center gap-3 w-full lg:w-[60%]">
+
+              {/* Input */}
+              <div className="relative w-full">
                 <input
-                  className="placeholder:italic placeholder:text-slate-400 block bg-transparent  border border-red-300 rounded-md py-2 pl-9 pr-3 shadow-sm focus:outline-none focus:border-sky-500 focus:ring-sky-500 focus:ring-1 sm:text-sm "
+                  className={`w-full placeholder:italic placeholder:text-slate-400 bg-transparent border ${changeOneToAnother === "serie"
+                    ? "border-green-500"
+                    : "border-red-500"
+                    } rounded-lg py-2 pl-10 pr-3 shadow-sm focus:outline-none focus:ring-1 focus:ring-sky-500`}
                   placeholder={
-                    changeOneToAnother == "serie"
-                      ? "Search Series ..."
-                      : "Search Movies ..."
+                    changeOneToAnother === "serie"
+                      ? "Search Series..."
+                      : "Search Movies..."
                   }
                   type="text"
                   name="search"
-                  onKeyUp={(e) => amer(e)}
+                  onKeyUp={(e) => searchAll(e)}
                 />
-                <div className="!absolute left-3 top-[13px]">
-                  <svg
-                    width="13"
-                    height="14"
-                    viewBox="0 0 14 15"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M9.97811 7.95252C10.2126 7.38634 10.3333 6.7795 10.3333 6.16667C10.3333 4.92899 9.84167 3.742 8.9665 2.86683C8.09133 1.99167 6.90434 1.5 5.66667 1.5C4.42899 1.5 3.242 1.99167 2.36683 2.86683C1.49167 3.742 1 4.92899 1 6.16667C1 6.7795 1.12071 7.38634 1.35523 7.95252C1.58975 8.51871 1.93349 9.03316 2.36683 9.4665C2.80018 9.89984 3.31462 10.2436 3.88081 10.4781C4.447 10.7126 5.05383 10.8333 5.66667 10.8333C6.2795 10.8333 6.88634 10.7126 7.45252 10.4781C8.01871 10.2436 8.53316 9.89984 8.9665 9.4665C9.39984 9.03316 9.74358 8.51871 9.97811 7.95252Z"
-                      fill="#CFD8DC"
-                    />
-                    <path
-                      d="M13 13.5L9 9.5M10.3333 6.16667C10.3333 6.7795 10.2126 7.38634 9.97811 7.95252C9.74358 8.51871 9.39984 9.03316 8.9665 9.4665C8.53316 9.89984 8.01871 10.2436 7.45252 10.4781C6.88634 10.7126 6.2795 10.8333 5.66667 10.8333C5.05383 10.8333 4.447 10.7126 3.88081 10.4781C3.31462 10.2436 2.80018 9.89984 2.36683 9.4665C1.93349 9.03316 1.58975 8.51871 1.35523 7.95252C1.12071 7.38634 1 6.7795 1 6.16667C1 4.92899 1.49167 3.742 2.36683 2.86683C3.242 1.99167 4.42899 1.5 5.66667 1.5C6.90434 1.5 8.09133 1.99167 8.9665 2.86683C9.84167 3.742 10.3333 4.92899 10.3333 6.16667Z"
-                      stroke="#CFD8DC"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+
+                {/* Icon */}
+                <div className="absolute left-3 top-2.5">
+                  🔍
                 </div>
               </div>
-              <div className="">
+
+              {/* Buttons */}
+              <div className="flex gap-2">
                 <Button
-                  size="md"
-                  className="rounded-lg bg-transparent border-red-900 border-2 hover:shadow-red-900 "
+                  size="sm"
+                  className="rounded-lg bg-transparent border border-red-500 hover:bg-red-500/10"
                   onClick={() => dispatch(aboutMovie())}
                 >
-                  Search Movie
-                </Button>{" "}
+                  Movies
+                </Button>
+
                 <Button
-                  size="md"
-                  className="rounded-lg bg-transparent border-green-900 border-2 hover:shadow-green-900"
+                  size="sm"
+                  className="rounded-lg bg-transparent border border-green-500 hover:bg-green-500/10"
                   onClick={() => dispatch(aboutSeries())}
                 >
-                  Search Series
+                  Series
                 </Button>
               </div>
+
             </div>
+
+            {/* Mobile Toggle */}
             <IconButton
               variant="text"
-              className="ml-auto h-6 w-6 text-inherit hover:bg-transparent focus:bg-transparent active:bg-transparent lg:hidden"
+              className="ml-auto lg:hidden text-white"
               ripple={false}
               onClick={() => setOpenNav(!openNav)}
             >
-              {openNav ? (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  className="h-6 w-6"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M6 18L18 6M6 6l12 12"
-                  />
-                </svg>
-              ) : (
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="h-6 w-6"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M4 6h16M4 12h16M4 18h16"
-                  />
-                </svg>
-              )}
+              {openNav ? "✕" : "☰"}
             </IconButton>
+
           </div>
+
+          {/* Mobile Menu */}
           <Collapse open={openNav}>
-            <div className="container mx-auto">
+            <div className="container mx-auto mt-3 flex flex-col gap-3">
+
               {navList}
-              <div className="flex flex-col gap-x-2 sm:flex-row sm:items-center">
-                <div className="relative w-full gap-2 md:w-max flex">
-                  <input
-                    className="placeholder:italic placeholder:text-slate-400 block bg-transparent w-full border border-slate-300 rounded-md py-2 pl-9 pr-3 shadow-sm focus:outline-none focus:border-sky-500 focus:ring-sky-500 focus:ring-1 sm:text-sm"
-                    placeholder={
-                      changeOneToAnother == "serie"
-                        ? "Search Series ..."
-                        : "Search Movies ..."
-                    }
-                    type="text"
-                    name="search"
-                    onKeyUp={(e) => amer(e)}
-                  />
-                  <div className="!absolute left-3 top-[13px]">
-                    <svg
-                      width="13"
-                      height="14"
-                      viewBox="0 0 14 15"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg"
-                    >
-                      <path
-                        d="M9.97811 7.95252C10.2126 7.38634 10.3333 6.7795 10.3333 6.16667C10.3333 4.92899 9.84167 3.742 8.9665 2.86683C8.09133 1.99167 6.90434 1.5 5.66667 1.5C4.42899 1.5 3.242 1.99167 2.36683 2.86683C1.49167 3.742 1 4.92899 1 6.16667C1 6.7795 1.12071 7.38634 1.35523 7.95252C1.58975 8.51871 1.93349 9.03316 2.36683 9.4665C2.80018 9.89984 3.31462 10.2436 3.88081 10.4781C4.447 10.7126 5.05383 10.8333 5.66667 10.8333C6.2795 10.8333 6.88634 10.7126 7.45252 10.4781C8.01871 10.2436 8.53316 9.89984 8.9665 9.4665C9.39984 9.03316 9.74358 8.51871 9.97811 7.95252Z"
-                        fill="#CFD8DC"
-                      />
-                      <path
-                        d="M13 13.5L9 9.5M10.3333 6.16667C10.3333 6.7795 10.2126 7.38634 9.97811 7.95252C9.74358 8.51871 9.39984 9.03316 8.9665 9.4665C8.53316 9.89984 8.01871 10.2436 7.45252 10.4781C6.88634 10.7126 6.2795 10.8333 5.66667 10.8333C5.05383 10.8333 4.447 10.7126 3.88081 10.4781C3.31462 10.2436 2.80018 9.89984 2.36683 9.4665C1.93349 9.03316 1.58975 8.51871 1.35523 7.95252C1.12071 7.38634 1 6.7795 1 6.16667C1 4.92899 1.49167 3.742 2.36683 2.86683C3.242 1.99167 4.42899 1.5 5.66667 1.5C6.90434 1.5 8.09133 1.99167 8.9665 2.86683C9.84167 3.742 10.3333 4.92899 10.3333 6.16667Z"
-                        stroke="#CFD8DC"
-                        strokeWidth="2"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </div>
-                </div>
+
+              {/* Mobile Search */}
+              <div className="relative w-full">
+                <input
+                  className={`w-full placeholder:italic placeholder:text-slate-400 bg-transparent border ${changeOneToAnother === "serie"
+                    ? "border-green-500"
+                    : "border-red-500"
+                    } rounded-lg py-2 pl-10 pr-3 shadow-sm focus:outline-none focus:ring-1 focus:ring-sky-500`}
+                  placeholder={
+                    changeOneToAnother === "serie"
+                      ? "Search Series..."
+                      : "Search Movies..."
+                  }
+                  type="text"
+                  onKeyUp={(e) => searchAll(e)}
+                />
+
+                <div className="absolute left-3 top-2.5">🔍</div>
+              </div>
+
+              {/* Mobile Buttons */}
+              <div className="flex gap-2">
                 <Button
-                  size="md"
-                  className="mt-5 rounded-lg sm:mt-0 bg-transparent border-red-900 border-2 hover:shadow-red-900 w-40   "
+                  size="sm"
+                  className="flex-1 rounded-lg bg-transparent border border-red-500 hover:bg-red-500/10"
                   onClick={() => dispatch(aboutMovie())}
                 >
-                  Search Movies
+                  Movies
                 </Button>
+
                 <Button
-                  size="md"
-                  className="mt-3 rounded-lg sm:mt-0 bg-transparent border-green-900 border-2 hover:shadow-green-900 w-40 "
+                  size="sm"
+                  className="flex-1 rounded-lg bg-transparent border border-green-500 hover:bg-green-500/10"
                   onClick={() => dispatch(aboutSeries())}
                 >
-                  Search Series
+                  Series
                 </Button>
               </div>
+
             </div>
           </Collapse>
+
         </Navbar>
-        {changeOneToAnother == "serie" ? (
+
+
+
+        {changeOneToAnother === "serie" ? (
           <div className="relative">
             {!searchLength ? (
               <div
-                className={` overflow-auto ${
-                  checkKeyUp ? "w-80  md:w-96 h-96" : ""
-                } absolute  left-5 md:left-0 lg:left-32 xl:left-[27em]  `}
+                className={`
+          absolute left-5 md:left-0 lg:left-32 xl:left-[27em]
+          overflow-y-auto
+          ${checkKeyUp ? "w-80 md:w-96 max-h-[450px]" : ""}
+          rounded-2xl
+          bg-[#111827]/95
+          backdrop-blur-md
+          border border-cyan-400/20
+          shadow-2xl shadow-cyan-400/20
+          p-2
+          z-50
+        `}
               >
-                <Badge
-                  onClick={() => dispatch(del())}
-                  content="Del"
-                  className="absolute right-[9em] top-[4em] text-xl font-bold"
+                <button
+                  onClick={() => dispatch(hideMenuSearch())}
+                  className="
+            absolute
+            right-3
+            top-3
+            w-8
+            h-8
+            rounded-full
+            bg-gray-800
+            hover:bg-red-500
+            transition-all
+            duration-300
+            text-white
+            flex
+            items-center
+            justify-center
+            text-sm
+            font-bold
+          "
                 >
-                  <div className=" mt-5 rounded-2xl   grid gap-y-6 bg-gray-900  ">
-                    {seriesSearch &&
-                      seriesSearch.map((serie, i) => (
-                        <div className="group hover:bg-[#0DCAF0] " key={i}>
-                          <Link
-                            to={`/series/${serie?.id}/title/${serie?.name}`}
-                            className=" relative rounded-2xl  text-2xl   group-hover:text-3xl "
-                          >
-                            <Button
-                              onClick={() => dispatch(aboutSearch())}
-                              className="bg-transparent group-hover:text-black w-full text-start"
-                            >
-                              {serie?.name}
-                            </Button>
-                            <Avatar
-                              src={`https://image.tmdb.org/t/p/w600_and_h900_bestv2${serie?.poster_path}`}
-                              alt="avatar"
-                              className="absolute right-3"
-                            />
+                  ✕
+                </button>
 
-                            <hr className="mt-4" />
-                          </Link>
+                <div className="mt-10 flex flex-col gap-2">
+                  {seriesSearch &&
+                    seriesSearch.map((serie) => (
+                      <Link
+                        key={serie?.id}
+                        to={`/series/${serie?.id}/title/${serie?.name}`}
+                        onClick={() => dispatch(aboutSearch())}
+                        className="
+                  flex
+                  items-center
+                  justify-between
+                  gap-3
+                  p-3
+                  rounded-xl
+                  transition-all
+                  duration-300
+                  hover:bg-[#0DCAF0]
+                  hover:text-black
+                  hover:scale-[1.02]
+                  group
+                "
+                      >
+                        <div className="flex items-center gap-3">
+                          <Avatar
+                            src={`https://image.tmdb.org/t/p/w600_and_h900_bestv2${serie?.poster_path}`}
+                            alt={serie?.name}
+                            className="w-14 h-14 rounded-lg shadow-lg"
+                          />
+
+                          <div>
+                            <h2 className="font-semibold text-[15px] group-hover:text-black text-white">
+                              {serie?.name}
+                            </h2>
+
+                            <p className="text-xs text-gray-400 group-hover:text-black text-white">
+                              TV Series
+                            </p>
+                          </div>
                         </div>
-                      ))}
-                  </div>
-                </Badge>
+
+                        <span className="text-xl font-bold opacity-60 group-hover:opacity-100">
+                          →
+                        </span>
+                      </Link>
+                    ))}
+                </div>
               </div>
             ) : (
               <div className="w-0"></div>
@@ -279,46 +299,97 @@ const Head = () => {
           <div className="relative">
             {!searchLength ? (
               <div
-                className={` overflow-auto ${
-                  checkKeyUp ? "w-80  md:w-96 h-96" : ""
-                } absolute  left-5 md:left-0 lg:left-32 xl:left-[27em]  `}
+                className={`
+          absolute left-5 md:left-0 lg:left-32 xl:left-[27em]
+          overflow-y-auto
+          ${checkKeyUp ? "w-80 md:w-96 max-h-[450px]" : ""}
+          rounded-2xl
+          bg-[#111827]/95
+          backdrop-blur-md
+          border border-cyan-400/20
+          shadow-2xl shadow-cyan-400/20
+          p-2
+          z-50
+        `}
               >
-                <Badge
-                  onClick={() => dispatch(del())}
-                  content="Del"
-                  className="dell abolute right-[9em] top-[4em] text-xl font-bold "
+                <button
+                  onClick={() => dispatch(hideMenuSearch())}
+                  className="
+            absolute
+            right-3
+            top-3
+            w-8
+            h-8
+            rounded-full
+            bg-gray-800
+            hover:bg-red-500
+            transition-all
+            duration-300
+            text-white
+            flex
+            items-center
+            justify-center
+            text-sm
+            font-bold
+          "
                 >
-                  <div className=" mt-5 rounded-2xl  grid gap-y-6 bg-gray-900  ">
-                    {moviesSearch &&
-                      moviesSearch.map((movie, i) => (
-                        <Link
-                          to={`/movies/${movie?.id}/title/${movie?.original_title}`}
-                          className="relative rounded-2xl  text-2xl hover:bg-[#0DCAF0]  hover:h-[3rem]  hover:text-3xl "
-                          key={i}
-                        >
-                          <Button
-                            onClick={() => dispatch(aboutSearch())}
-                            className="bg-transparent hover:text-black w-full text-start"
-                          >
-                            {movie?.title}
-                          </Button>
+                  ✕
+                </button>
+
+                <div className="mt-10 flex flex-col gap-2">
+                  {moviesSearch &&
+                    moviesSearch.map((movie) => (
+                      <Link
+                        key={movie?.id}
+                        to={`/movies/${movie?.id}/title/${movie?.original_title}`}
+                        onClick={() => dispatch(aboutSearch())}
+                        className="
+                  flex
+                  items-center
+                  justify-between
+                  gap-3
+                  p-3
+                  rounded-xl
+                  transition-all
+                  duration-300
+                  hover:bg-[#0DCAF0]
+                  hover:text-black
+                  hover:scale-[1.02]
+                  group
+                "
+                      >
+                        <div className="flex items-center gap-3">
                           <Avatar
                             src={`https://image.tmdb.org/t/p/w600_and_h900_bestv2${movie?.poster_path}`}
-                            alt="avatar"
-                            className="absolute right-3"
+                            alt={movie?.title}
+                            className="w-14 h-14 rounded-lg shadow-lg"
                           />
 
-                          <hr className="mt-4" />
-                        </Link>
-                      ))}
-                  </div>
-                </Badge>
+                          <div>
+                            <h2 className="font-semibold text-[15px] group-hover:text-black text-white">
+                              {movie?.title}
+                            </h2>
+
+                            <p className="text-xs text-gray-400 group-hover:text-black text-white">
+                              Movie
+                            </p>
+                          </div>
+                        </div>
+
+                        <span className="text-xl font-bold opacity-60 group-hover:opacity-100">
+                          →
+                        </span>
+                      </Link>
+                    ))}
+                </div>
               </div>
             ) : (
               <div className="w-0"></div>
             )}
           </div>
         )}
+
+
       </div>
     </div>
   );

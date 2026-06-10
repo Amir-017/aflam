@@ -66,7 +66,7 @@ const AllWorkers = () => {
         </div>
       ) : (
         <div className=" w-full">
-          {}
+          { }
           <div className=" w-full  bg-[#212529] px-10 pt-5 flex justify-center items-center flex-col md:flex-row md:justify-start ">
             <img
               src={`https://image.tmdb.org/t/p/w600_and_h900_bestv2${movieDetails.poster_path}`}
@@ -89,134 +89,82 @@ const AllWorkers = () => {
               </div>
             </div>
           </div>
-          <div className=" flex justify-between   container mx-auto mt-10 flex-col md:flex-row">
-            <div className=" flex justify-start flex-col w-full items-center  ">
-              <h1 className="text-3xl text-white container mx-auto py-5 font-bold text-center">
-                Cast :{" "}
-                <span className="text-[#0DCAF0] ">{cast && cast.length}</span>
+          <div className="container mx-auto mt-10 flex flex-col gap-12">
+
+            {/* CAST SECTION */}
+            <div>
+              <h1 className="text-3xl text-white font-bold text-center mb-8">
+                Cast : <span className="text-[#0DCAF0]">{cast?.length}</span>
               </h1>
-              {cast &&
-                cast.map((actor, i) => (
-                  <div className="" key={i}>
-                    <Card className="w-[15rem] h-[26rem] bg-[#212529] rounded shadow-gray-900 flex my-10">
-                      <CardHeader
-                        floated={false}
-                        shadow={false}
-                        color="transparent"
-                        className="m-0 rounded-2xl "
-                      >
-                        {actor.profile_path ? (
-                          <img
-                            src={`https://image.tmdb.org/t/p/w600_and_h900_bestv2${actor.profile_path}`}
-                            alt="ui/ux review check"
-                            // width="100%"
-                          />
-                        ) : (
-                          <img src={img} width="100%" />
-                        )}
-                      </CardHeader>
-                      <CardBody className="font-bold py-5">
-                        <div
-                          variant="h4"
-                          className="flex flex-col  text-white "
-                        >
-                          <h1> .{actor.name}</h1>
-                          <h1 className="text-xl font-medium text-yellow-800 ">
-                            {actor.character}
-                          </h1>
-                        </div>
-                      </CardBody>
-                    </Card>
-                  </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-items-center">
+
+                {cast?.map((actor, i) => (
+                  <Card
+                    key={i}
+                    className="w-[15rem] bg-[#212529] shadow-lg rounded-xl overflow-hidden"
+                  >
+                    <CardHeader className="p-0">
+                      <img
+                        className="w-full h-[18rem] object-cover"
+                        src={
+                          actor.profile_path
+                            ? `https://image.tmdb.org/t/p/w500${actor.profile_path}`
+                            : img
+                        }
+                        alt={actor.name}
+                      />
+                    </CardHeader>
+
+                    <CardBody className="text-center text-white py-4">
+                      <h1 className="font-bold">{actor.name}</h1>
+                      <h2 className="text-yellow-700 text-sm mt-1">
+                        {actor.character}
+                      </h2>
+                    </CardBody>
+                  </Card>
                 ))}
+
+              </div>
             </div>
-            <div className="flex justify-center flex-col w-full items-center ">
-              <h1 className="text-3xl text-white container mx-auto py-5 font-bold text-center ">
-                Crew :{" "}
-                <span className="text-[#0DCAF0] ">{crew && crew.length}</span>
+
+            {/* CREW SECTION */}
+            <div>
+              <h1 className="text-3xl text-white font-bold text-center mb-8">
+                Crew : <span className="text-[#0DCAF0]">{crew?.length}</span>
               </h1>
-              {crew &&
-                crew.map((actor, i) => (
-                  <div className="" key={i}>
-                    {/*  */}
-                    <h1 className="text-white text-3xl">
-                      {" *"}
-                      {actor.known_for_department == "Writing"
-                        ? actor.department
-                        : actor.known_for_department == "Production"
-                        ? actor.department
-                        : actor.known_for_department == "Camera"
-                        ? actor.department
-                        : actor.known_for_department == "Editing"
-                        ? actor.department
-                        : actor.known_for_department == "Acting"
-                        ? actor.department
-                        : actor.known_for_department == "Art"
-                        ? actor.department
-                        : actor.known_for_department == "Visual Effects"
-                        ? actor.department
-                        : actor.department}
-                    </h1>
-                    {/*  */}
-                    <Card className="w-[15rem] h-[26rem] bg-[#212529] rounded shadow-gray-900 flex my-10">
-                      <CardHeader
-                        floated={false}
-                        shadow={false}
-                        color="transparent"
-                        className="m-0 rounded "
-                      >
-                        {actor.profile_path ? (
-                          <img
-                            src={`https://image.tmdb.org/t/p/w600_and_h900_bestv2${actor.profile_path}`}
-                            alt="ui/ux review check"
-                          />
-                        ) : (
-                          <img src={img} width="100%" />
-                        )}
-                      </CardHeader>
-                      <CardBody className="font-bold py-5">
-                        <div
-                          variant="h4"
-                          className="flex flex-col  text-white "
-                        >
-                          {actor.known_for_department == "Writing"
-                            ? actor.name
-                            : actor.known_for_department == "Production"
-                            ? actor.name
-                            : actor.known_for_department == "Camera"
-                            ? actor.name
-                            : actor.known_for_department == "Editing"
-                            ? actor.name
-                            : actor.known_for_department == "Acting"
-                            ? actor.name
-                            : actor.known_for_department == "Art"
-                            ? actor.name
-                            : actor.known_for_department == "Visual Effects"
-                            ? actor.name
-                            : actor.name}
-                          <h1 className="text-xl font-medium text-yellow-800 ">
-                            {actor.known_for_department == "Writing"
-                              ? actor.job
-                              : actor.known_for_department == "Production"
-                              ? actor.job
-                              : actor.known_for_department == "Camera"
-                              ? actor.job
-                              : actor.known_for_department == "Editing"
-                              ? actor.job
-                              : actor.known_for_department == "Acting"
-                              ? actor.job
-                              : actor.known_for_department == "Art"
-                              ? actor.job
-                              : actor.known_for_department == "Visual Effects"
-                              ? actor.job
-                              : actor.job}
-                          </h1>
-                        </div>
-                      </CardBody>
-                    </Card>
-                  </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-items-center">
+
+                {crew?.map((person, i) => (
+                  <Card
+                    key={i}
+                    className="w-[15rem] bg-[#212529] shadow-lg rounded-xl overflow-hidden"
+                  >
+                    <CardHeader className="p-0">
+                      <img
+                        className="w-full h-[18rem] object-cover"
+                        src={
+                          person.profile_path
+                            ? `https://image.tmdb.org/t/p/w500${person.profile_path}`
+                            : img
+                        }
+                        alt={person.name}
+                      />
+                    </CardHeader>
+
+                    <CardBody className="text-center text-white py-4">
+                      <h1 className="font-bold">{person.name}</h1>
+                      <h2 className="text-yellow-700 text-sm mt-1">
+                        {person.job || person.department}
+                      </h2>
+                    </CardBody>
+                  </Card>
                 ))}
+
+              </div>
             </div>
+
           </div>
           <div className=" flex mb-10 justify-center items-center">
             <Button

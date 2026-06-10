@@ -19,17 +19,17 @@ import {
 
 const AboutActor = () => {
   const { idactor, nameactor } = useParams();
-
+  const dispatch = useDispatch();
+///
   const { infoActor, actorsWork, infoActorLoading } = useSelector(
     (state) => state.AllcastAndCrew
   );
-  const dispatch = useDispatch();
-
+///
   useEffect(() => {
     dispatch(getInfoActor(idactor));
     dispatch(getWorkActor(idactor));
   }, []);
-
+///
   const navigate = useNavigate();
   const backAstep = () => {
     navigate(-1);

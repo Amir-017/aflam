@@ -9,6 +9,8 @@ import { Button } from "@material-tailwind/react";
 
 const VideoSeries = () => {
   const { idseries, nameSeries } = useParams();
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const {
     seriesDetails,
@@ -21,20 +23,18 @@ const VideoSeries = () => {
     //
   } = useSelector((state) => state.series);
 
-  const dispatch = useDispatch();
 
   useEffect(() => {
     dispatch(getSeriesDetails(idseries));
 
     dispatch(getVideoSeries(idseries));
   }, []);
-  const navigate = useNavigate();
+
 
   const backAstep = () => {
     navigate(-1);
   };
-  // console.log(videoSeries);
-  // console.log(seriesDetails);
+
   return (
     <div className="w-full">
       {videoSeriesLoading ? (
@@ -94,23 +94,39 @@ const VideoSeries = () => {
           </div>
 
           {/* videos */}
-          <div className="  grid justify-items-center gap-y-[5rem]  ">
-            <h1 className="text-white text-4xl container mx-auto my-5">
+          <div className="w-full flex flex-col items-center gap-10 py-10">
+
+            <h1 className="text-white text-3xl md:text-4xl font-bold container mx-auto text-center md:text-start">
               All Videos :
             </h1>
-            {videoSeries.map((serie, i) => (
-              <div className="" key={i}>
-                <iframe
-                  className="border-[.1rem] w-[300px] h-[300px] md:w-[800px] md:h-[400px] lg:w-[1000px] lg:h-[400px]"
-                  src={`https://www.youtube.com/embed/${serie.key}?si=bLuvl3WnAUMERPL9`}
-                  title="YouTube video player"
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                ></iframe>
-              </div>
-            ))}
+
+            <div className="w-full flex flex-col items-center gap-10">
+
+              {videoSeries.map((serie, i) => (
+                <div
+                  key={i}
+                  className="w-full flex justify-center"
+                >
+
+                  <div className="w-[95%] md:w-[80%] lg:w-[70%] bg-[#212529] p-3 rounded-2xl shadow-lg">
+
+                    <iframe
+                      className="w-full h-[220px] md:h-[400px] lg:h-[450px] rounded-xl"
+                      src={`https://www.youtube.com/embed/${serie.key}?si=bLuvl3WnAUMERPL9`}
+                      title="YouTube video player"
+                      frameBorder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allowFullScreen
+                    ></iframe>
+
+                  </div>
+
+                </div>
+              ))}
+
+            </div>
+
           </div>
         </div>
       )}

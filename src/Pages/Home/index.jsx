@@ -17,8 +17,7 @@ const Home = () => {
     dispatch(getMovies());
     dispatch(getSeries());
   }, []);
-  // console.log(series);
-  // console.log(seriesHome);
+ 
   return (
     <div className=" bg-black ">
       <HomeHeader />

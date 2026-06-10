@@ -77,7 +77,7 @@ const homeMoviesSearch = createSlice({
     aboutSearch: (state) => {
       state.checkSearchMovie = !state.checkSearchMovie;
     },
-    del: (state) => {
+    hideMenuSearch: (state) => {
       state.searchLength = true;
     },
     aboutMovie: (state) => {
@@ -107,5 +107,5 @@ const homeMoviesSearch = createSlice({
 });
 
 export const aboutSearchMovie = homeMoviesSearch.reducer;
-export const { aboutSearch, amer, del, aboutMovie, aboutSeries } =
+export const { aboutSearch, amer, hideMenuSearch, aboutMovie, aboutSeries } = 
   homeMoviesSearch.actions;

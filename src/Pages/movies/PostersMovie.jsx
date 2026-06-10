@@ -8,15 +8,18 @@ import { Button } from "@material-tailwind/react";
 const BackDropsMovie = () => {
   const { idMovie, nameMovie } = useParams();
   const dispatch = useDispatch();
+  ////////////////////// selector ////////////////////////
   const {
     backDrops: { backdrops, posters, backDropsLoading },
     sweetCheck,
   } = useSelector((state) => state.myMediaMovie);
   const { movieDetails } = useSelector((state) => state.myMovies);
+  /////////////////// use effect ////////////////////////
   useEffect(() => {
     dispatch(getBackDrops(idMovie));
     dispatch(getMovieDetails(idMovie));
   }, []);
+  ////////////////////// navigate ////////////////////////
   const navigate = useNavigate();
   const backAstep = () => {
     navigate(-1);

@@ -64,86 +64,101 @@ const ReviewSeries = () => {
           </svg>
         </div>
       ) : (
-        <div className="w-full text-white">
-          <div className=" w-full  bg-[#212529] px-10 pt-5 flex justify-center items-center flex-col md:flex-row md:justify-start ">
-            {/* <div className=""> */}
-            <img
-              src={`https://image.tmdb.org/t/p/w600_and_h900_bestv2${seriesDetails.poster_path}`}
-              alt="logo"
-              // width="20%"
-              className="rounded mb-5 w-[30%] md:w-[12%]"
-            />
-            {/* </div> */}
+     <div className="w-full text-white">
 
-            <div className="w-full flex  flex-col justify-start   px-0 md:justify-center md:px-10 ">
-              <h1 className="text-white font-bold  text-3xl text-center md:text-start">
-                {seriesDetails.name}
+  {/* HEADER */}
+  <div className="w-full bg-[#212529] px-6 md:px-10 py-6 flex flex-col md:flex-row items-center md:items-start gap-6">
+
+    <img
+      src={`https://image.tmdb.org/t/p/w600_and_h900_bestv2${seriesDetails.poster_path}`}
+      alt="logo"
+      className="rounded-xl w-[40%] md:w-[12%] shadow-lg"
+    />
+
+    <div className="w-full flex flex-col justify-center md:justify-start text-center md:text-start">
+
+      <h1 className="text-white font-bold text-3xl">
+        {seriesDetails.name}
+      </h1>
+
+      <div className="mt-5">
+        <Button
+          onClick={backAstep}
+          variant="outlined"
+          className="border-[#0DCAF0] text-[#0DCAF0] hover:bg-[#0DCAF0] hover:text-black"
+        >
+          Back a step
+        </Button>
+      </div>
+
+    </div>
+  </div>
+
+  {/* REVIEWS */}
+  {results && results.length >= 1 ? (
+    <div className="container mx-auto mt-10 space-y-8">
+
+      {results.map((review, i) => (
+        <div key={i} className="flex justify-center">
+
+          <div className="w-full md:w-[80%] bg-[#212529] rounded-2xl p-6 hover:scale-[1.01] transition-all duration-300">
+
+            {/* HEADER */}
+            <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-4">
+
+              <h1 className="text-xl md:text-2xl font-semibold">
+                A Review by{" "}
+                <span className="text-[#0DCAF0] font-bold">
+                  {review.author}
+                </span>
               </h1>
-              <div className="my-5 flex justify-center md:justify-start">
-                <Button
-                  onClick={backAstep}
-                  variant="outlined"
-                  className=" border-[#0DCAF0]  text-[#0DCAF0] hover:bg-[#0DCAF0] hover:text-black"
-                >
-                  Back a step
-                </Button>
+
+              <div className="flex items-center gap-2 border border-gray-700 px-4 py-2 rounded-xl w-fit">
+                <FaStar className="text-yellow-500" />
+                {review.author_details?.rating}
+              </div>
+
+            </div>
+
+            {/* DATE */}
+            <div className="mt-3 text-gray-300 text-sm md:text-base">
+              Written on{" "}
+              <span className="text-[#0DCAF0]">
+                {review.created_at?.slice(0, 10)}
+              </span>
+            </div>
+
+            {/* CONTENT */}
+            <div className="mt-5 text-gray-300">
+              <span className="text-[#0DCAF0] font-bold text-lg">
+                Content:
+              </span>
+
+              <div className="mt-2">
+                <ShowMoreText width={550}>
+                  {review.content}
+                </ShowMoreText>
               </div>
             </div>
+
           </div>
 
-          {/*  */}
-          {results && results.length >= 1 ? (
-            <div className="">
-              {results.map((review, i) => (
-                <div className="my-10" key={i}>
-                  <div className="container mx-auto w-[100%] bg-[#212529]  rounded-2xl py-5">
-                    <div className="container mx-auto w-[70%]  flex flex-col gap-5 mt-5">
-                      <div className="text-3xl flex  flex-col md:flex-row ">
-                        <div className="flex flex-row mb-5">
-                          A Review by
-                          <div className="text-[#0DCAF0] px-5">
-                            {review.author}
-                          </div>{" "}
-                        </div>
-
-                        <div className="w-full  md:w-[15%] h-10 pt-1  flex justify-center    border-[1px]   text-white   rounded-xl">
-                          <FaStar className="me-0 md:me-2" />{" "}
-                          {review.author_details.rating}
-                        </div>
-                      </div>
-                      <div className="text-2xl">
-                        Written by{"  "}
-                        <span className="text-[#0DCAF0]">
-                          {review.author}
-                        </span>{" "}
-                        on
-                        {"  "}
-                        <span className="text-[#0DCAF0]">
-                          {review.created_at.split("").slice(0, 10).join("")}
-                        </span>
-                      </div>
-
-                      <div>
-                        <span className="text-blue-600 text-2xl font-bold">
-                          Content :-
-                        </span>
-                        <ShowMoreText width={550}>
-                          {review.content}
-                        </ShowMoreText>
-                      </div>
-                      <h1></h1>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          ) : (
-            <div className="text-3xl w-[100%] bg-[#212529]  rounded-2xl py-5 font-bold text-center my-10 flex justify-center">
-              We don't have any reviews for{" "}
-              <span className="text-[#0DCAF0] ms-3"> {seriesDetails.name}</span>
-            </div>
-          )}
         </div>
+      ))}
+
+    </div>
+  ) : (
+    <div className="container mx-auto mt-10">
+      <div className="text-xl md:text-2xl bg-[#212529] rounded-2xl py-6 font-bold text-center">
+        We don't have any reviews for{" "}
+        <span className="text-[#0DCAF0] ms-2">
+          {seriesDetails.name}
+        </span>
+      </div>
+    </div>
+  )}
+
+</div>
       )}
     </div>
   );
