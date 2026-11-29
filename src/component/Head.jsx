@@ -25,7 +25,7 @@ import { getMoviesPage } from "../SystmeRdx/Slices/moviesSlices/moviesSlice";
 
 const Head = () => {
   const [openNav, setOpenNav] = useState(false);
-  const [checkKeyUp, setMyCheckKeyUp] = useState(false);
+  const [checkKeyUp, setMyCheckKeyUp] = useState("");
   useEffect(() => {
     window.addEventListener(
       "resize",
@@ -205,7 +205,7 @@ const Head = () => {
 
         {changeOneToAnother === "serie" ? (
           <div className="relative">
-            {!searchLength ? (
+            {!searchLength && checkKeyUp.trim() ? (
               <div
                 className={`
           absolute left-5 md:left-0 lg:left-32 xl:left-[27em]
@@ -291,13 +291,11 @@ const Head = () => {
                     ))}
                 </div>
               </div>
-            ) : (
-              <div className="w-0"></div>
-            )}
+            ) : null}
           </div>
         ) : (
           <div className="relative">
-            {!searchLength ? (
+            {!searchLength && checkKeyUp.trim() ? (
               <div
                 className={`
           absolute left-5 md:left-0 lg:left-32 xl:left-[27em]
@@ -383,9 +381,7 @@ const Head = () => {
                     ))}
                 </div>
               </div>
-            ) : (
-              <div className="w-0"></div>
-            )}
+            ) : null}
           </div>
         )}
 
