@@ -56,7 +56,7 @@ const MovieDetails = () => {
 
   const dispatch = useDispatch();
   /////////////////////// selectors /////////////////////////
-
+   
   const {
     movieDetails,
     movieDetails: { genres },
