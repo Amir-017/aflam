@@ -61,7 +61,7 @@ const HomeSeries = ({ items, data }) => {
     ],
   };
 
-  console.log(items);
+  // console.log(items);
   return (
     <div className="container mx-auto">
       <h1 className=" text-4xl ps-9 text-blue-500 mb-5 text-center  md:text-start">
