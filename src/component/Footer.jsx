@@ -16,26 +16,26 @@ import {
 } from "react-icons/fa";
 
 const Footer = () => {
-  const footerLinks = {
-    Explore: [
-      { label: "Popular Movies", href: "https://www.themoviedb.org/movie" },
-      { label: "Top Rated", href: "https://www.themoviedb.org/movie/top-rated" },
-      { label: "Trending", href: "https://www.themoviedb.org/trending" },
-      { label: "TV Shows", href: "https://www.themoviedb.org/tv" },
-    ],
-    Categories: [
-      { label: "Action", href: "https://www.themoviedb.org/genre/28-action/movie" },
-      { label: "Comedy", href: "https://www.themoviedb.org/genre/35-comedy/movie" },
-      { label: "Drama", href: "https://www.themoviedb.org/genre/18-drama/movie" },
-      { label: "Horror", href: "https://www.themoviedb.org/genre/27-horror/movie" },
-    ],
-    Company: [
-      { label: "About Us", href: "https://www.themoviedb.org/about" },
-      { label: "Contact Us", href: "https://www.themoviedb.org/about/our-team" },
-      { label: "Privacy Policy", href: "https://www.themoviedb.org/privacy-policy" },
-      { label: "Terms of Service", href: "https://www.themoviedb.org/terms-of-use" },
-    ],
-  };
+const footerLinks = {
+  Explore: [
+    { label: "Popular Movies", href: "#" },
+    { label: "Top Rated", href: "#" },
+    { label: "Trending", href: "#" },
+    { label: "TV Shows", href: "#" },
+  ],
+  Categories: [
+    { label: "Action", href: "#" },
+    { label: "Comedy", href: "#" },
+    { label: "Drama", href: "#" },
+    { label: "Horror", href: "#" },
+  ],
+  Company: [
+    { label: "About Us", href: "#" },
+    { label: "Contact Us", href: "#" },
+    { label: "Privacy Policy", href: "#" },
+    { label: "Terms of Service", href: "#" },
+  ],
+};
 
   const socialLinks = [
     { icon: FaGithub, href: "https://github.com", label: "Github" },
@@ -115,11 +115,11 @@ const Footer = () => {
                 {links.map(({ label, href }) => (
                   <li key={label}>
 
-                    <a
-                      href={href}
+                    <p
+                      
                       target="_blank"
                       rel="noreferrer"
-                      className="group flex w-fit items-center gap-2 text-sm transition-colors duration-300 hover:text-blue-500"
+                      className="cursor-pointer group flex w-fit items-center gap-2 text-sm transition-colors duration-300 hover:text-blue-500"
                     >
                       <ChevronRight
                         size={14}
@@ -127,7 +127,7 @@ const Footer = () => {
                       />
 
                       {label}
-                    </a>
+                    </p>
 
                   </li>
                 ))}
