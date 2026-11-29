@@ -122,16 +122,16 @@ const Head = () => {
               {/* Buttons */}
               <div className="flex gap-2">
                 <Button
-                  size="sm"
-                  className="rounded-lg bg-transparent border border-red-500 hover:bg-red-500/10"
+                  size="md"
+                  className="rounded-lg bg-white px-5 py-3 text-base text-gray-900 border border-white hover:bg-gray-100 hover:text-gray-900"
                   onClick={() => dispatch(aboutMovie())}
                 >
                   Movies
                 </Button>
 
                 <Button
-                  size="sm"
-                  className="rounded-lg bg-transparent border border-green-500 hover:bg-green-500/10"
+                  size="md"
+                  className="rounded-lg bg-white px-5 py-3 text-base text-gray-900 border border-white hover:bg-gray-100 hover:text-gray-900"
                   onClick={() => dispatch(aboutSeries())}
                 >
                   Series
@@ -180,16 +180,16 @@ const Head = () => {
               {/* Mobile Buttons */}
               <div className="flex gap-2">
                 <Button
-                  size="sm"
-                  className="flex-1 rounded-lg bg-transparent border border-red-500 hover:bg-red-500/10"
+                  size="md"
+                  className="flex-1 rounded-lg bg-white px-5 py-3 text-base text-gray-900 border border-white hover:bg-gray-100 hover:text-gray-900"
                   onClick={() => dispatch(aboutMovie())}
                 >
                   Movies
                 </Button>
 
                 <Button
-                  size="sm"
-                  className="flex-1 rounded-lg bg-transparent border border-green-500 hover:bg-green-500/10"
+                  size="md"
+                  className="flex-1 rounded-lg bg-white px-5 py-3 text-base text-gray-900 border border-white hover:bg-gray-100 hover:text-gray-900"
                   onClick={() => dispatch(aboutSeries())}
                 >
                   Series
