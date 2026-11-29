@@ -175,7 +175,7 @@ const Footer = () => {
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-7 text-center md:flex-row md:text-left">
 
           <p className="text-xs text-gray-500">
-            © {new Date().getFullYear()} CineVerse. All rights reserved.
+            © 2024 CineVerse. All rights reserved.
           </p>
 
           <p className="flex items-center gap-1.5 text-xs text-gray-500">
