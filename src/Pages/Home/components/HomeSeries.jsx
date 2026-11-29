@@ -61,7 +61,7 @@ const HomeSeries = ({ items, data }) => {
     ],
   };
 
-  // console.log(items);
+  console.log(items);
   return (
     <div className="container mx-auto">
       <h1 className=" text-4xl ps-9 text-blue-500 mb-5 text-center  md:text-start">
@@ -69,17 +69,17 @@ const HomeSeries = ({ items, data }) => {
         Series
       </h1>
 
-      <Slider {...settings} className="w-full grid justify-items-center">
-        {data.map((item, i) => (
-          <div className="px-10 handlediv" key={i}>
-            <img
-              src={`https://media.themoviedb.org/t/p/w220_and_h330_face${item.backdrop_path}`}
-              alt="logo"
-              className="rounded-2xl"
-            />
-          </div>
-        ))}
-      </Slider>
+    <Slider {...settings} className="w-full  ">
+            {data.map((item, i) => (
+              <div className=" px-10  handlediv" key={i}>
+                <img
+                  src={`https://media.themoviedb.org/t/p/w220_and_h330_face${item.backdrop_path}`}
+                  alt=""
+                  className="rounded-2xl "
+                />
+              </div>
+            ))}
+          </Slider>
       <h1 className=" text-4xl ps-9 text-blue-500 mb-5 mt-10 text-center  md:text-start">
         Top Series
       </h1>
@@ -95,7 +95,7 @@ const HomeSeries = ({ items, data }) => {
               shadow={false}
               color="transparent"
               className="m-0 rounded-2xl w-full"
-            >
+            >               
               <img
                 src={`https://media.themoviedb.org/t/p/w220_and_h330_face${item.backdrop_path}`}
                 alt="logo"
