@@ -129,17 +129,17 @@ const AboutActor = () => {
             </div>
             <div className="py-10    col-span-4  grid justify-items-center  ">
               {actorsWork.length >= 1 ? (
-                <div className="w-[75%] flex overflow-auto gap-6 ">
+                <div className="w-full min-w-0 flex overflow-x-auto gap-4 px-4">
                   {actorsWork.map((movie, i) => (
                     <div className="" key={i}>
                       <Link
                         to={`/movies/${movie.id}/title/${movie.original_title}`}
                       >
-                        <Card className="mt-10 w-96 bg-gray-900  font-bold ">
-                          <CardHeader color="white" className="relative h-96">
+                        <Card className="mt-10 w-[85vw] max-w-96 flex-shrink-0 bg-gray-900 font-bold">
+                          <CardHeader color="white" className="relative h-80 sm:h-96">
                             <img
                               src={`https://image.tmdb.org/t/p/w600_and_h900_bestv2${movie.poster_path}`}
-                              className="w-[150%] h-[100%] "
+                              className="w-full h-full object-cover"
                               alt="card-image"
                             />
                           </CardHeader>

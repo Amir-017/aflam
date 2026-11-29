@@ -160,7 +160,6 @@ const AllEpisodes = () => {
                   <div className="text-gray-300 text-sm leading-relaxed">
                     {episode.overview ? (
                       <ShowMoreText
-                        width={550}
                         lines={4}
                         more="Show more"
                         less="Show less"

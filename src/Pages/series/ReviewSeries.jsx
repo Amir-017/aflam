@@ -135,7 +135,7 @@ const ReviewSeries = () => {
               </span>
 
               <div className="mt-2">
-                <ShowMoreText width={550}>
+                <ShowMoreText>
                   {review.content}
                 </ShowMoreText>
               </div>

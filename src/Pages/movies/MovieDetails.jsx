@@ -578,7 +578,7 @@ const MovieDetails = () => {
                       </span>
 
                       <div className="mt-2 text-gray-200 leading-7">
-                        <ShowMoreText width={550}>
+                        <ShowMoreText>
                           {review.content}
                         </ShowMoreText>
                       </div>

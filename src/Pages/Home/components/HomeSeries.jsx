@@ -84,10 +84,10 @@ const HomeSeries = ({ items, data }) => {
         Top Series
       </h1>
 
-      <div className=" flex justify-center items-center gap-8 flex-wrap px-10 w-full relative mt-10 mb-10 rounded-md ">
+      <div className="flex justify-center items-center gap-8 flex-wrap px-3 sm:px-10 w-full relative mt-10 mb-10 rounded-md">
         {items.map((item, i) => (
           <Card
-            className="w-[19rem] flex justify-center items-center  bg-gray-900"
+            className="w-full max-w-[19rem] flex justify-center items-center bg-gray-900"
             key={i}
           >
             <CardHeader
@@ -102,7 +102,7 @@ const HomeSeries = ({ items, data }) => {
                 width="100%"
               />
             </CardHeader>
-            <CardBody className="bg-gray-900 w-[19rem] rounded-2xl grid gap-y-4">
+            <CardBody className="bg-gray-900 w-full rounded-2xl grid gap-y-4">
               <Typography
                 variant="h4"
                 color="blue-gray"

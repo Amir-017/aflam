@@ -43,13 +43,13 @@ const AllSeasons = () => {
 
   return (
     <div className="w-full">
-      <div className=" w-full  bg-[#212529] px-10 pt-5 flex justify-center items-center flex-col md:flex-row md:justify-start ">
+      <div className="w-full bg-[#212529] px-4 sm:px-10 pt-5 flex justify-center items-center flex-col md:flex-row md:justify-start">
         {/* <div className=""> */}
         <img
           src={`https://image.tmdb.org/t/p/w600_and_h900_bestv2${seriesDetails.backdrop_path}`}
           alt="logo"
           // width="20%"
-          className="rounded-2xl mb-5 w-[30%] md:w-[12%]"
+          className="rounded-2xl mb-5 w-[45%] max-w-[12rem] md:w-[12%]"
         />
         {/* </div> */}
 
@@ -69,16 +69,16 @@ const AllSeasons = () => {
         </div>
       </div>
 
-      <div className="container mx-auto flex flex-col justify-center items-center lg:justify-start  gap-x-10 gap-y-10 ">
+      <div className="container mx-auto flex flex-col justify-center items-center lg:justify-start gap-x-10 gap-y-10 px-4">
         {" "}
         <h1 className="text-3xl text-[#0DCAF0] container mx-auto py-5 font-bold text-center md:text-start ">
           All Season
         </h1>
         {seriesDetails &&
           seriesDetails.seasons?.map((last, key) => (
-            <div className="w-[70%] md:w-[90%] lg:w-[90%]" key={key}>
+            <div className="w-full md:w-[90%]" key={key}>
               <Card
-                className="cardSe md:mx-0 w-[70%] md:w-[90%] lg:w-[90%] lg:flex-row bg-gray-900 flex flex-col   "
+                className="cardSe w-full lg:flex-row bg-gray-900 flex flex-col"
                 // as={Link}
                 // onClick={() => console.log("hello")}
               >
@@ -91,13 +91,13 @@ const AllSeasons = () => {
                     <img
                       src={`https://image.tmdb.org/t/p/w600_and_h900_bestv2${last.poster_path}`}
                       alt="logo"
-                      className="rounded-[2rem] ps-5 pt-5 pb-5 w-[70%] md:w-[100%] md:me-5  lg:w-[70%] "
+                      className="rounded-[2rem] px-4 py-5 w-[70%] max-w-[18rem] lg:w-[70%]"
                     />
                   ) : (
                     <img
                       src={fakeImg}
                       alt="logo"
-                      className=" ps-5 pt-5 pb-5 w-[70%] md:w-[80%] md:me-5  lg:w-[70%] rounded-[2em]"
+                      className="px-4 py-5 w-[70%] max-w-[18rem] lg:w-[70%] rounded-[2em]"
                     />
                   )}
                 </CardHeader>
@@ -143,7 +143,6 @@ const AllSeasons = () => {
                       <h1 className="font-bold text-gray-300 mt-10 text-[21px] text-center lg:text-start">
                         {" "}
                         <ShowMoreText
-                          width={550}
                           lines={6}
                           more="Show more"
                           less="Show less"

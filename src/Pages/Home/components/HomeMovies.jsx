@@ -108,10 +108,10 @@ export const HomeMovies = ({ data, items, moviesHomeLoading }) => {
             Top Movies
           </h1>
 
-          <div className="container mx-auto flex justify-center items-center gap-8 flex-wrap px-10   mt-10 mb-10  ">
+          <div className="container mx-auto flex justify-center items-center gap-8 flex-wrap px-3 sm:px-10 mt-10 mb-10">
             {items.map((item, i) => (
               <Card
-                className="w-[19rem] flex justify-center items-center  bg-gray-900"
+                className="w-full max-w-[19rem] flex justify-center items-center bg-gray-900"
                 key={i}
               >
                 <CardHeader
@@ -127,7 +127,7 @@ export const HomeMovies = ({ data, items, moviesHomeLoading }) => {
                   />
                 </CardHeader>
                 <hr />
-                <CardBody className="bg-gray-900 w-[19rem] rounded-2xl ">
+                <CardBody className="bg-gray-900 w-full rounded-2xl">
                   <Typography
                     variant="h4"
                     color="blue-gray"

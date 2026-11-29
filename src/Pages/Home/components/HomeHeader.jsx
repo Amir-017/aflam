@@ -9,10 +9,10 @@ const HomeHeader = () => {
         Home
       </h1>
 
-      <div className="grid grid-cols-2 items-center justify-items-center w-full">
-        <div className="w-[100%] ">
-          <h1 className="font-bold text-3xl text-center mb-3">SORT BY</h1>
-          <div className="flex flex-col gap-y-3  justify-evenly items-center md:flex md:flex-row ">
+      <div className="grid grid-cols-1 sm:grid-cols-2 items-center justify-items-center gap-8 w-full px-4">
+        <div className="w-full">
+          <h1 className="font-bold text-2xl md:text-3xl text-center mb-3">SORT BY</h1>
+          <div className="flex flex-row flex-wrap gap-3 justify-center items-center">
             <Button
               variant="outlined"
               className="text-white hover:bg-white hover:text-black border-white"
@@ -39,9 +39,9 @@ const HomeHeader = () => {
             </Button>
           </div>
         </div>
-        <div className="w-[50%] ">
-          <h1 className="font-bold text-3xl text-center mb-3">SORT ORDER</h1>
-          <div className="flex flex-col md:flex-row md:gap-x-1 gap-y-3  justify-evenly items-center">
+        <div className="w-full">
+          <h1 className="font-bold text-2xl md:text-3xl text-center mb-3">SORT ORDER</h1>
+          <div className="flex flex-row flex-wrap gap-3 justify-center items-center">
             <Button
               variant="outlined"
               className="text-white hover:bg-white hover:text-black border-white"

@@ -72,7 +72,7 @@ const Series = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 justify-items-center items-center  gap-5 container mx-auto ">
             {series.map((serie, i) => (
               <Card
-                className="rounded-2xl w-[19rem] flex justify-center items-center flex-wrap bg-gray-900 "
+                className="rounded-2xl w-full max-w-[19rem] flex justify-center items-center flex-wrap bg-gray-900"
                 key={i}
               >
                 <CardHeader
@@ -87,7 +87,7 @@ const Series = () => {
                     width="100%"
                   />
                 </CardHeader>
-                <CardBody className="bg-gray-900 w-[19rem] rounded-xl grid gap-y-4">
+                <CardBody className="bg-gray-900 w-full rounded-xl grid gap-y-4">
                   <Typography
                     variant="h4"
                     color="blue-gray"
@@ -131,7 +131,7 @@ const Series = () => {
               </Card>
             ))}
           </div>
-          <div className="flex items-center gap-8 justify-center py-10 ">
+          <div className="flex items-center gap-4 sm:gap-8 justify-center flex-wrap px-4 py-10">
             <IconButton
               size="sm"
               variant="outlined"
