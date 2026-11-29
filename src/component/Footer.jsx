@@ -87,16 +87,16 @@ const footerLinks = {
             <div className="mt-7 flex items-center gap-3">
 
               {socialLinks.map(({ icon: Icon, href, label }) => (
-                <a
+                <p
                   key={label}
-                  href={href}
+                  
                   aria-label={label}
                   target="_blank"
                   rel="noreferrer"
-                  className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-gray-400 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500 hover:bg-blue-500 hover:text-white"
+                  className="cursor-pointer flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-gray-400 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500 hover:bg-blue-500 hover:text-white"
                 >
                   <Icon size={18} />
-                </a>
+                </p>
               ))}
 
             </div>
