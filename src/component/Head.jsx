@@ -82,7 +82,7 @@ const Head = () => {
               variant="h6"
               className="text-2xl cursor-pointer flex items-center gap-2"
             >
-              <em>Film W Musalsal</em>
+              <em>CineVerse</em>
               <span className="text-3xl text-[#0DCAF0]">
                 <BiMoviePlay />
               </span>
