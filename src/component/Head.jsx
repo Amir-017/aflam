@@ -82,7 +82,7 @@ const Head = () => {
               variant="h6"
               className="text-2xl cursor-pointer flex items-center gap-2"
             >
-              <em>Redux Movies</em>
+              <em>Film W Musalsal</em>
               <span className="text-3xl text-[#0DCAF0]">
                 <BiMoviePlay />
               </span>
@@ -122,16 +122,16 @@ const Head = () => {
               {/* Buttons */}
               <div className="flex gap-2">
                 <Button
-                  size="md"
-                  className="rounded-lg bg-white px-5 py-3 text-base text-gray-900 border border-white hover:bg-gray-100 hover:text-gray-900"
+                  size="sm"
+                  className="rounded-lg bg-transparent border border-red-500 hover:bg-red-500/10"
                   onClick={() => dispatch(aboutMovie())}
                 >
                   Movies
                 </Button>
 
                 <Button
-                  size="md"
-                  className="rounded-lg bg-white px-5 py-3 text-base text-gray-900 border border-white hover:bg-gray-100 hover:text-gray-900"
+                  size="sm"
+                  className="rounded-lg bg-transparent border border-green-500 hover:bg-green-500/10"
                   onClick={() => dispatch(aboutSeries())}
                 >
                   Series
@@ -180,16 +180,16 @@ const Head = () => {
               {/* Mobile Buttons */}
               <div className="flex gap-2">
                 <Button
-                  size="md"
-                  className="flex-1 rounded-lg bg-white px-5 py-3 text-base text-gray-900 border border-white hover:bg-gray-100 hover:text-gray-900"
+                  size="sm"
+                  className="flex-1 rounded-lg bg-transparent border border-red-500 hover:bg-red-500/10"
                   onClick={() => dispatch(aboutMovie())}
                 >
                   Movies
                 </Button>
 
                 <Button
-                  size="md"
-                  className="flex-1 rounded-lg bg-white px-5 py-3 text-base text-gray-900 border border-white hover:bg-gray-100 hover:text-gray-900"
+                  size="sm"
+                  className="flex-1 rounded-lg bg-transparent border border-green-500 hover:bg-green-500/10"
                   onClick={() => dispatch(aboutSeries())}
                 >
                   Series
@@ -291,7 +291,9 @@ const Head = () => {
                     ))}
                 </div>
               </div>
-            ) : null}
+            ) : (
+              <div className="w-0"></div>
+            )}
           </div>
         ) : (
           <div className="relative">
@@ -381,7 +383,9 @@ const Head = () => {
                     ))}
                 </div>
               </div>
-            ) : null}
+            ) : (
+              <div className="w-0"></div>
+            )}
           </div>
         )}
 
